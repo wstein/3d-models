@@ -28,15 +28,19 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y openscad xvfb jq
 
-      - name: Render models and presets to builds/
+      - name: Render models and presets to builds/ and previews/
+        env:
+          IMG_OPTS: --imgsize=1024,768 --autocenter --viewall --colorscheme=Tomorrow --camera=0,0,0,55,0,25,0
         run: |
           set -euo pipefail
           for scad in src/*/*.scad; do
             name=$(basename "$scad" .scad)
             out="builds/$name"
-            mkdir -p "$out"
+            prev="previews/$name"
+            mkdir -p "$out" "$prev"
             echo "::group::$name (defaults)"
             xvfb-run -a openscad -o "$out/$name.stl" "$scad"
+            xvfb-run -a openscad -o "$prev/$name.png" $IMG_OPTS "$scad"
             echo "::endgroup::"
             json="${scad%.scad}.json"
             if [ -f "$json" ]; then
@@ -44,6 +48,7 @@ jobs:
                 slug=$(echo "$preset" | tr '[:upper:]' '[:lower:]' | tr -cs 'a-z0-9' '-' | sed 's/^-//;s/-$//')
                 echo "::group::$name ($preset)"
                 xvfb-run -a openscad -o "$out/$name-$slug.stl" -p "$json" -P "$preset" "$scad"
+                xvfb-run -a openscad -o "$prev/$name-$slug.png" $IMG_OPTS -p "$json" -P "$preset" "$scad"
                 echo "::endgroup::"
               done
             fi
@@ -54,3 +59,9 @@ jobs:
         with:
           name: stl-builds
           path: builds/**/*.stl
+
+      - name: Upload preview images
+        uses: actions/upload-artifact@v4
+        with:
+          name: previews
+          path: previews/**/*.png
