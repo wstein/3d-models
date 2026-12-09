@@ -1,67 +1,67 @@
-# 3D-Print Sammlung
+# 3D-Print Collection
 
-Parametrische OpenSCAD-Modelle, ein Ordner pro Druck. Alle Modelle sind
-frei anpassbar (OpenSCAD Customizer) und stehen unter der Lizenz
-[CC-BY-4.0](LICENSE).
+Parametric OpenSCAD models, one folder per print. All models are freely
+customizable (OpenSCAD Customizer) and released under the
+[CC-BY-4.0](LICENSE) license.
 
-> **Hinweis:** Die Modelle sind rein mechanische Hilfsmittel und keine
-> zertifizierten elektrischen Adapter.
+> **Note:** The models are purely mechanical aids and not certified
+> electrical adapters.
 
-## Modelle
-| Modell | Beschreibung |
+## Models
+| Model | Description |
 | --- | --- |
-| [`europlug-schuko-adapter`](src/europlug-schuko-adapter/) | Mechanischer Stabilisierungs-Adapter für Europlug in Schuko-Steckdosen |
+| [`europlug-schuko-adapter`](src/europlug-schuko-adapter/) | Mechanical stabilizing adapter for Europlug in Schuko sockets |
 
-## Struktur
-- `src/` – Quellcode (.scad) und Customizer-Presets (.json)
-- `builds/` – exportierte STL/3MF
-- `libraries/` – BOSL2 o.ä. als git submodule
-- `docs/` – Fotos und Notizen
-- `.github/workflows/` – Auto-Render via GitHub Actions
+## Structure
+- `src/` – source code (.scad) and Customizer presets (.json)
+- `builds/` – exported STL/3MF
+- `libraries/` – BOSL2 etc. as git submodules
+- `docs/` – photos and notes
+- `.github/workflows/` – auto-render via GitHub Actions
 
-## Nutzung
+## Usage
 
-Benennung: alle Dateien und Ordner in **hyphen-case**
-(z. B. `europlug-schuko-adapter.scad`).
+Naming: all files and folders use **hyphen-case**
+(e.g. `europlug-schuko-adapter.scad`).
 
-### Voraussetzungen
-- [OpenSCAD](https://openscad.org/) 2021.01 oder neuer
-  (Customizer ist ab 2021.01 enthalten)
-- Optional: Git-Submodule für Bibliotheken (`git submodule update --init`)
+### Requirements
+- [OpenSCAD](https://openscad.org/) 2021.01 or newer
+  (the Customizer is included since 2021.01)
+- Optional: git submodules for libraries (`git submodule update --init`)
 
-### Im Customizer anpassen
-1. Repository klonen: `git clone https://github.com/wstein/3d-models.git`
-2. `.scad`-Datei in OpenSCAD öffnen, z. B.
+### Customize in the Customizer
+1. Clone the repository: `git clone https://github.com/wstein/3d-models.git`
+2. Open a `.scad` file in OpenSCAD, e.g.
    `src/europlug-schuko-adapter/europlug-schuko-adapter.scad`
-3. *Fenster → Customizer* aktivieren.
-4. Parameter anpassen oder ein Preset aus dem Dropdown wählen
-   (Presets liegen in der gleichnamigen `.json`-Datei).
-5. Mit *F6* rendern und per *Datei → Export → STL/3MF* speichern.
+3. Enable *Window → Customizer*.
+4. Adjust parameters or pick a preset from the dropdown
+   (presets live in the `.json` file with the same name).
+5. Render with *F6* and save via *File → Export → STL/3MF*.
 
-### Per Kommandozeile exportieren
+### Export from the command line
 ```bash
-# Mit Standardwerten
+# With default values
 openscad -o builds/europlug-schuko-adapter.stl \
   src/europlug-schuko-adapter/europlug-schuko-adapter.scad
 
-# Mit Preset aus der JSON-Datei
+# With a preset from the JSON file
 openscad -o builds/europlug-schuko-adapter-10mm-collar.stl \
   -p src/europlug-schuko-adapter/europlug-schuko-adapter.json \
   -P "10mm Collar" \
   src/europlug-schuko-adapter/europlug-schuko-adapter.scad
 
-# Einzelnen Parameter überschreiben
+# Override a single parameter
 openscad -o builds/test.stl -D adapter_height=12 \
   src/europlug-schuko-adapter/europlug-schuko-adapter.scad
 ```
 
-### Druckempfehlungen
-- Material: **PETG, ABS oder ASA**. **Kein PLA** bei Belastung/Wärme.
-- Wärmebeständiges Filament verwenden; Details in der README des Modells.
+### Print recommendations
+- Material: **PETG, ABS or ASA**. **No PLA** under load or heat.
+- Use heat-resistant filament; see the model's README for details.
 
-## Mitmachen
-Siehe [CONTRIBUTING.md](CONTRIBUTING.md) und den
+## Contributing
+See [CONTRIBUTING.md](CONTRIBUTING.md) and the
 [Code of Conduct](CODE_OF_CONDUCT.md).
 
-## Lizenz
-[CC-BY-4.0](LICENSE) – Namensnennung erforderlich.
+## License
+[CC-BY-4.0](LICENSE) – attribution required.
