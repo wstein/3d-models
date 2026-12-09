@@ -4,13 +4,15 @@ Parametric OpenSCAD models, one folder per print. All models are freely
 customizable (OpenSCAD Customizer) and released under the
 [CC-BY-4.0](LICENSE) license.
 
+**[Browse the models with interactive 3D preview →](https://wstein.github.io/3d-models/)**
+
 > **Note:** The models are purely mechanical aids and not certified
 > electrical adapters.
 
 ## Models
 | Preview | Model | Description |
 | --- | --- | --- |
-| <a href="src/europlug-schuko-adapter/"><img src="docs/europlug-schuko-adapter/preview.png" alt="Preview of europlug-schuko-adapter" width="160"></a> | [`europlug-schuko-adapter`](src/europlug-schuko-adapter/) | Mechanical stabilizing adapter for Europlug in Schuko sockets |
+| <a href="https://wstein.github.io/3d-models/"><img src="docs/europlug-schuko-adapter/preview.png" alt="Preview of europlug-schuko-adapter" width="160"></a> | [`europlug-schuko-adapter`](https://wstein.github.io/3d-models/) | Mechanical stabilizing adapter for Europlug in Schuko sockets ([source](src/europlug-schuko-adapter/)) |
 
 ## 3D preview
 An interactive 3D viewer for all models and presets is published with
