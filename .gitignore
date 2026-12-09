@@ -26,3 +26,12 @@ src/**/*.3mf
 src/**/*.amf
 src/**/*.off
 !builds/**
+
+# Generated Hugo site files
+site/data/models.json
+site/static/stl/
+site/static/previews/
+site/public/
+site/resources/
+.hugo_build.lock
+previews/

@@ -1,0 +1,8 @@
+baseURL = "https://wstein.github.io/3d-models/"
+title = "3D Models"
+locale = "en"
+disableKinds = ["taxonomy", "term", "RSS", "sitemap", "robotsTXT", "404"]
+
+[params]
+  repo = "https://github.com/wstein/3d-models"
+  description = "Parametric OpenSCAD models for 3D printing, with interactive 3D previews."

@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="{{ .Site.Language.Locale }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ .Site.Title }}</title>
+  <meta name="description" content="{{ .Site.Params.description }}">
+  <link rel="stylesheet" href="{{ "style.css" | relURL }}">
+  <script type="importmap">
+  { "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+  } }
+  </script>
+  <script type="module" src="{{ "viewer.js" | relURL }}"></script>
+</head>
+<body>
+<header>
+  <h1>{{ .Site.Title }}</h1>
+  <p>{{ .Site.Params.description }}</p>
+  <p><a href="{{ .Site.Params.repo }}">Source on GitHub</a> · Licensed under
+    <a href="{{ .Site.Params.repo }}/blob/main/LICENSE">CC-BY-4.0</a></p>
+  <p class="note"><strong>Note:</strong> mechanical aids only, not certified electrical adapters.
+    Print in PETG, ABS or ASA &ndash; no PLA under load.</p>
+</header>
+<main>
+{{ range hugo.Data.models }}
+{{ $m := . }}
+<section class="model">
+  <h2>{{ $m.name }}</h2>
+  {{ with $m.description }}<p>{{ . }}</p>{{ end }}
+  <div class="viewer" data-base="{{ printf "stl/%s/" $m.name | relURL }}"
+       data-initial="{{ (index $m.variants 0).stl }}">
+    <noscript>
+      {{ with (index $m.variants 0).png }}<img src="{{ printf "previews/%s/%s" $m.name . | relURL }}" alt="Preview of {{ $m.name }}">{{ end }}
+    </noscript>
+  </div>
+  <p class="hint">Drag to rotate, scroll to zoom.</p>
+  <div class="variants">
+    {{ range $i, $v := $m.variants }}
+    <div class="variant">
+      <button type="button" data-stl="{{ $v.stl }}"{{ if eq $i 0 }} class="active"{{ end }}>{{ $v.label }}</button>
+      <a href="{{ printf "stl/%s/%s" $m.name $v.stl | relURL }}" download>STL</a>
+    </div>
+    {{ end }}
+  </div>
+  <p><a href="{{ $.Site.Params.repo }}/tree/main/{{ $m.path }}">Source, parameters and print notes</a></p>
+</section>
+{{ end }}
+</main>
+</body>
+</html>
