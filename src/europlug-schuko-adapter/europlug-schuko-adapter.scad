@@ -21,7 +21,7 @@ opening_rounding = 1.2;         // [0:0.1:2.5] Rounding / offset of the opening 
 
 /* [Pins] */
 pin_spacing = 19;               // [17.5:0.1:21] Center-to-center distance of the pins
-pin_hole_diameter = 5.5;        // [4:0.1:8] Diameter of the pin clearance holes
+pin_hole_diameter = 6.0;        // [4:0.1:8] Diameter of the pin clearance holes
 
 /* [Outer Shape Rounding] */
 outer_rounding_1 = 0.9;         // [0:0.05:2] First offset (negative = shrink)
