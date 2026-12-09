@@ -7,6 +7,8 @@ Europlug (2.5 A) in a Schuko socket recess.
 > adapter**. Europlug is limited to 2.5 A. Do not use for high loads or for
 > continuous operation with heat build-up. Use at your own risk.
 
+![Preview of the Europlug-Schuko adapter](../../docs/europlug-schuko-adapter/preview.png)
+
 ## Files
 | File | Purpose |
 | --- | --- |
@@ -28,6 +30,9 @@ The file name is the model name plus the preset name in hyphen-case:
 
 To add a new variant, create another preset in the `.json`; the preset name
 determines the suffix.
+
+The STL files can be inspected in 3D directly on GitHub: see
+[`builds/europlug-schuko-adapter/`](../../builds/europlug-schuko-adapter/).
 
 ## Print notes
 - **Material:** PETG, ABS or ASA (PA if needed). **No PLA** under load or heat:
