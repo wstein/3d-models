@@ -8,9 +8,9 @@ customizable (OpenSCAD Customizer) and released under the
 > electrical adapters.
 
 ## Models
-| Model | Description |
-| --- | --- |
-| [`europlug-schuko-adapter`](src/europlug-schuko-adapter/) | Mechanical stabilizing adapter for Europlug in Schuko sockets |
+| Preview | Model | Description |
+| --- | --- | --- |
+| <a href="src/europlug-schuko-adapter/"><img src="docs/europlug-schuko-adapter/preview.png" alt="Preview of europlug-schuko-adapter" width="160"></a> | [`europlug-schuko-adapter`](src/europlug-schuko-adapter/) | Mechanical stabilizing adapter for Europlug in Schuko sockets |
 
 ## 3D preview
 An interactive 3D viewer for all models and presets is published with
