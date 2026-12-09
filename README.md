@@ -12,11 +12,19 @@ customizable (OpenSCAD Customizer) and released under the
 | --- | --- |
 | [`europlug-schuko-adapter`](src/europlug-schuko-adapter/) | Mechanical stabilizing adapter for Europlug in Schuko sockets |
 
+## 3D preview
+An interactive 3D viewer for all models and presets is published with
+GitHub Pages: <https://wstein.github.io/3d-models/>. It is built with
+[Hugo](https://gohugo.io/) from the STLs rendered by CI. Rendered STLs are
+also committed to [`builds/`](builds/), where GitHub shows them in its
+built-in 3D viewer.
+
 ## Structure
 - `src/` – source code (.scad) and Customizer presets (.json)
 - `builds/` – exported STL/3MF
 - `libraries/` – BOSL2 etc. as git submodules
 - `docs/` – photos and notes
+- `site/` – Hugo site for the GitHub Pages 3D preview (`scripts/prepare-site.sh` feeds it)
 - `.github/workflows/` – auto-render via GitHub Actions
 
 ## Usage
