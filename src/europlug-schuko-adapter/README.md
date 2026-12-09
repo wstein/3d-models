@@ -62,7 +62,7 @@ compensate for printer tolerance (typically ±0.1–0.2 mm) via the parameters.
 | | `opening_z_offset` | Z offset of the opening. `> 0` leaves a thin bottom lip, `< 0` opens it all the way through. |
 | | `opening_rounding` | Rounding of the opening edges. |
 | Pins | `pin_spacing` | Center distance of the contact pins (Europlug: 19 mm). |
-| | `pin_hole_diameter` | Diameter of the pin holes (default 5.5 mm); adjust for shrinkage/over-extrusion. |
+| | `pin_hole_diameter` | Diameter of the pin holes (default 6.0 mm); adjust for shrinkage/over-extrusion. |
 | Outer shape | `outer_rounding_1..3` | Three successive offsets for rounded outer edges. |
 | Advanced | `$fn` | Circle resolution; 64 is sufficient for printing. |
 
