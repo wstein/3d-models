@@ -1,3 +1,28 @@
+# OS / editor
 .DS_Store
+Thumbs.db
 *~
 *.bak
+*.swp
+.vscode/
+.idea/
+
+# OpenSCAD intermediates and temporary files
+*.csg
+*.dxf
+*.svg.tmp
+*.png.tmp
+*.scad.tmp
+.openscad_deps
+*.deps
+*.d
+*.autosave
+openscad.log
+
+# Exports: STL/3MF in builds/ are intentional and tracked.
+# Ignore exports anywhere else (e.g. next to the sources).
+src/**/*.stl
+src/**/*.3mf
+src/**/*.amf
+src/**/*.off
+!builds/**
