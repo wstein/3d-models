@@ -1,73 +1,73 @@
 # Europlug-Schuko Adapter
 
-Parametrischer Stabilisierungs-Adapter, der einen flachen Europlug (2,5 A)
-in einer Schuko-Steckdosenmulde mechanisch führt und festhält.
+Parametric stabilizing adapter that mechanically guides and holds a flat
+Europlug (2.5 A) in a Schuko socket recess.
 
-> **Sicherheitshinweis:** Rein mechanisches Hilfsmittel, **kein zertifizierter
-> elektrischer Adapter**. Europlug max. 2,5 A. Nicht für hohe Last oder
-> Dauerbetrieb mit Wärmeentwicklung verwenden. Nutzung auf eigene Gefahr.
+> **Safety notice:** Purely a mechanical aid, **not a certified electrical
+> adapter**. Europlug is limited to 2.5 A. Do not use for high loads or for
+> continuous operation with heat build-up. Use at your own risk.
 
-## Dateien
-| Datei | Zweck |
+## Files
+| File | Purpose |
 | --- | --- |
-| [`europlug-schuko-adapter.scad`](europlug-schuko-adapter.scad) | Parametrisches OpenSCAD-Modell |
-| [`europlug-schuko-adapter.json`](europlug-schuko-adapter.json) | Customizer-Presets |
+| [`europlug-schuko-adapter.scad`](europlug-schuko-adapter.scad) | Parametric OpenSCAD model |
+| [`europlug-schuko-adapter.json`](europlug-schuko-adapter.json) | Customizer presets |
 
-## Varianten (Presets)
-| Preset | Beschreibung | Abweichende Werte |
+## Variants (presets)
+| Preset | Description | Changed values |
 | --- | --- | --- |
-| `Full insert` | Volle Bauhöhe (Standard) | – |
-| `10mm Collar` | Flache Variante (Kragen), 10 mm hoch | `adapter_height = 10`, `opening_z_offset = -0.2` |
+| `Full insert` | Full height (default) | – |
+| `10mm Collar` | Flat variant (collar), 10 mm high | `adapter_height = 10`, `opening_z_offset = -0.2` |
 
-Die CI exportiert jedes Preset als eigene STL nach `builds/europlug-schuko-adapter/`.
-Der Dateiname ergibt sich aus Modellname und Preset-Name in hyphen-case:
+CI exports every preset as its own STL to `builds/europlug-schuko-adapter/`.
+The file name is the model name plus the preset name in hyphen-case:
 
-- `europlug-schuko-adapter.stl` – Standardwerte
+- `europlug-schuko-adapter.stl` – default values
 - `europlug-schuko-adapter-full-insert.stl`
 - `europlug-schuko-adapter-10mm-collar.stl`
 
-Neue Varianten als weiteres Preset in der `.json` anlegen; der Preset-Name
-bestimmt das Suffix.
+To add a new variant, create another preset in the `.json`; the preset name
+determines the suffix.
 
-## Druckhinweise
-- **Material:** PETG, ABS oder ASA (ggf. PA). **Kein PLA** bei Belastung oder
-  Wärme – es erweicht und verformt sich.
-- **Ausrichtung:** Auf der Unterseite (Stirnfläche) drucken, die Steckerachse
-  steht senkrecht. Keine Stützen nötig.
-- **Wände/Füllung:** mind. 4 Perimeter bzw. 2 mm Wandstärke, Füllung 50 % oder
-  mehr; die dünnen Stege und der Rand tragen die Last.
-- **Schichthöhe:** 0,2 mm; für maßhaltige Öffnungen 0,12–0,16 mm.
-- **Nachbearbeitung:** Passung vor dem Einsatz prüfen, Grate an der
-  Europlug-Öffnung vorsichtig entfernen.
+## Print notes
+- **Material:** PETG, ABS or ASA (PA if needed). **No PLA** under load or heat:
+  it softens and deforms.
+- **Orientation:** Print on the bottom face with the plug axis vertical.
+  No supports needed.
+- **Walls/infill:** at least 4 perimeters or 2 mm wall thickness, infill 50 %
+  or more; the thin webs and the rim carry the load.
+- **Layer height:** 0.2 mm; 0.12–0.16 mm for dimensionally accurate openings.
+- **Post-processing:** Check the fit before use and carefully remove burrs at
+  the Europlug opening.
 
-## Parameter-Tipps
-Alle Werte in mm bzw. Grad. Maße stammen aus dem Standard-Preset; Druckertoleranz
-(typisch ±0,1–0,2 mm) bei Bedarf über die Parameter ausgleichen.
+## Parameter tips
+All values are in mm or degrees. Dimensions come from the default preset;
+compensate for printer tolerance (typically ±0.1–0.2 mm) via the parameters.
 
-| Gruppe | Parameter | Wirkung / Tipp |
+| Group | Parameter | Effect / tip |
 | --- | --- | --- |
-| Schuko / Außenpassung | `outer_diameter` | Außendurchmesser, der in die Schuko-Mulde gepresst wird. Zu fest: 0,1–0,3 verkleinern. |
-| | `adapter_height` | Gesamthöhe (10–20). 10 = Kragen, 18 = Standard. |
-| | `side_notch_width` | Breite der seitlichen Führungskerben. |
-| | `side_notch_position` | Lage der Kerben; passend zu den Schuko-Erdungsklammern einstellen. |
-| | `body_width` | Breite des Körpers um die Europlug-Öffnung. |
-| Europlug-Öffnung | `euro_height` | Höhe der Öffnung; bei strammem Stecker leicht erhöhen. |
-| | `euro_chamfer_size`, `euro_chamfer_angle` | Form der 45°-Seitenschrägen der Öffnung. |
-| | `opening_z_offset` | Versatz der Öffnung in Z. `> 0` lässt einen dünnen Boden stehen, `< 0` öffnet durchgehend. |
-| | `opening_rounding` | Verrundung der Öffnungskanten. |
-| Pins | `pin_spacing` | Achsabstand der Kontaktstifte (Europlug: 19 mm). |
-| | `pin_hole_diameter` | Durchmesser der Stiftlöcher; bei Schrumpf/Überextrusion anpassen. |
-| Außenform | `outer_rounding_1..3` | Drei aufeinander folgende Offsets für verrundete Außenkanten. |
-| Erweitert | `$fn` | Kreisauflösung; 64 reicht für den Druck. |
+| Schuko / outer fit | `outer_diameter` | Outer diameter pressed into the Schuko recess. Too tight: reduce by 0.1–0.3. |
+| | `adapter_height` | Total height (10–20). 10 = collar, 18 = default. |
+| | `side_notch_width` | Width of the side guiding notches. |
+| | `side_notch_position` | Position of the notches; adjust to match the Schuko earthing clips. |
+| | `body_width` | Width of the body around the Europlug opening. |
+| Europlug opening | `euro_height` | Height of the opening; increase slightly if the plug fits too tightly. |
+| | `euro_chamfer_size`, `euro_chamfer_angle` | Shape of the 45° side chamfers of the opening. |
+| | `opening_z_offset` | Z offset of the opening. `> 0` leaves a thin bottom lip, `< 0` opens it all the way through. |
+| | `opening_rounding` | Rounding of the opening edges. |
+| Pins | `pin_spacing` | Center distance of the contact pins (Europlug: 19 mm). |
+| | `pin_hole_diameter` | Diameter of the pin holes; adjust for shrinkage/over-extrusion. |
+| Outer shape | `outer_rounding_1..3` | Three successive offsets for rounded outer edges. |
+| Advanced | `$fn` | Circle resolution; 64 is sufficient for printing. |
 
-## Verwendung
+## Usage
 ```bash
 openscad -o builds/europlug-schuko-adapter-10mm-collar.stl \
   -p src/europlug-schuko-adapter/europlug-schuko-adapter.json \
   -P "10mm Collar" \
   src/europlug-schuko-adapter/europlug-schuko-adapter.scad
 ```
-Weitere Hinweise zum Customizer stehen in der [Haupt-README](../../README.md#nutzung).
+More Customizer notes are in the [main README](../../README.md#nutzung).
 
-## Lizenz
+## License
 [CC-BY-4.0](../../LICENSE)
