@@ -8,11 +8,6 @@ on:
       - "scripts/**"
       - ".github/workflows/render.yml"
   pull_request:
-    paths:
-      - "src/**"
-      - "site/**"
-      - "scripts/**"
-      - ".github/workflows/render.yml"
   workflow_dispatch:
 
 permissions:
@@ -25,8 +20,6 @@ concurrency:
 jobs:
   render:
     runs-on: ubuntu-latest
-    permissions:
-      contents: write # commit rendered STLs back on main
     steps:
       - uses: actions/checkout@v7
         with:
@@ -74,19 +67,6 @@ jobs:
         with:
           name: previews
           path: previews/**/*.png
-
-      - name: Commit rendered STLs (main only)
-        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add builds
-          if git diff --cached --quiet; then
-            echo "STLs unchanged"
-          else
-            git commit -m "chore: update rendered STL files [skip ci]"
-            git push
-          fi
 
   site:
     name: Build site (Hugo)
