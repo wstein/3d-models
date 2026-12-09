@@ -3,21 +3,30 @@ name: Render OpenSCAD models
 on:
   push:
     paths:
-      - "src/**/*.scad"
-      - "src/**/*.json"
+      - "src/**"
+      - "site/**"
+      - "scripts/**"
       - ".github/workflows/render.yml"
   pull_request:
     paths:
-      - "src/**/*.scad"
-      - "src/**/*.json"
+      - "src/**"
+      - "site/**"
+      - "scripts/**"
+      - ".github/workflows/render.yml"
   workflow_dispatch:
 
 permissions:
   contents: read
 
+concurrency:
+  group: render-${{ github.ref }}
+  cancel-in-progress: false
+
 jobs:
   render:
     runs-on: ubuntu-latest
+    permissions:
+      contents: write # commit rendered STLs back on main
     steps:
       - uses: actions/checkout@v4
         with:
@@ -65,3 +74,76 @@ jobs:
         with:
           name: previews
           path: previews/**/*.png
+
+      - name: Commit rendered STLs (main only)
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add builds
+          if git diff --cached --quiet; then
+            echo "STLs unchanged"
+          else
+            git commit -m "chore: update rendered STL files [skip ci]"
+            git push
+          fi
+
+  site:
+    name: Build site (Hugo)
+    needs: render
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Download rendered STLs and previews
+        uses: actions/download-artifact@v4
+        with:
+          name: stl-builds
+          path: builds
+      - uses: actions/download-artifact@v4
+        with:
+          name: previews
+          path: previews
+
+      - name: Install Hugo
+        uses: peaceiris/actions-hugo@v3
+        with:
+          hugo-version: "0.172.0"
+
+      - name: Install jq
+        run: sudo apt-get install -y jq
+
+      - name: Prepare site data
+        run: ./scripts/prepare-site.sh
+
+      - name: Configure Pages
+        id: pages
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        uses: actions/configure-pages@v5
+
+      - name: Build site
+        working-directory: site
+        run: |
+          base="${{ steps.pages.outputs.base_url }}"
+          hugo --minify ${base:+--baseURL "$base/"}
+
+      - name: Upload Pages artifact
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: site/public
+
+  deploy:
+    name: Deploy to GitHub Pages
+    needs: site
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
