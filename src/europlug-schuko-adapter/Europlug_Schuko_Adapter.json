@@ -1,0 +1,11 @@
+{
+    "fileFormatVersion": "1",
+    "parameterSets": {
+        "Full insert": {
+        },
+        "10mm Collar": {
+            "adapter_height": "10",
+            "opening_z_offset": "-0.2"
+        }
+    }
+}
