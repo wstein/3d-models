@@ -56,12 +56,13 @@ compensate for printer tolerance (typically ±0.1–0.2 mm) via the parameters.
 | | `side_notch_width` | Width of the side guiding notches. |
 | | `side_notch_position` | Position of the notches; adjust to match the Schuko earthing clips. |
 | | `body_width` | Width of the body around the Europlug opening. |
+| | `cross_bar_height` | Height of the horizontal bar of the body cross (default 5 mm, step 0.1). |
 | Europlug opening | `euro_height` | Height of the opening; increase slightly if the plug fits too tightly. |
 | | `euro_chamfer_size`, `euro_chamfer_angle` | Shape of the 45° side chamfers of the opening. |
 | | `opening_z_offset` | Z offset of the opening. `> 0` leaves a thin bottom lip, `< 0` opens it all the way through. |
 | | `opening_rounding` | Rounding of the opening edges. |
 | Pins | `pin_spacing` | Center distance of the contact pins (Europlug: 19 mm). |
-| | `pin_hole_diameter` | Diameter of the pin holes; adjust for shrinkage/over-extrusion. |
+| | `pin_hole_diameter` | Diameter of the pin holes (default 5.5 mm); adjust for shrinkage/over-extrusion. |
 | Outer shape | `outer_rounding_1..3` | Three successive offsets for rounded outer edges. |
 | Advanced | `$fn` | Circle resolution; 64 is sufficient for printing. |
 

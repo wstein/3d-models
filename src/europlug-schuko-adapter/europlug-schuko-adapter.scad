@@ -10,6 +10,7 @@ adapter_height = 18;            // [10:0.5:20] Total height of the adapter
 side_notch_width = 3;           // [1:0.1:6] Width of the left/right guiding notches
 side_notch_position = 31;       // [25:0.5:40] Distance parameter for the side notches
 body_width = 33;                // [28:0.1:40] Width of the Europlug opening
+cross_bar_height = 5;           // [2:0.1:10] Height (Y) of the horizontal bar of the body cross
 
 /* [Europlug Opening] */
 euro_height = 14.5;             // [11:0.1:20] Height of the Europlug opening
@@ -20,7 +21,7 @@ opening_rounding = 1.2;         // [0:0.1:2.5] Rounding / offset of the opening 
 
 /* [Pins] */
 pin_spacing = 19;               // [17.5:0.1:21] Center-to-center distance of the pins
-pin_hole_diameter = 4.8;        // [4:0.1:8] Diameter of the pin clearance holes
+pin_hole_diameter = 5.5;        // [4:0.1:8] Diameter of the pin clearance holes
 
 /* [Outer Shape Rounding] */
 outer_rounding_1 = 0.9;         // [0:0.05:2] First offset (negative = shrink)
@@ -43,7 +44,7 @@ module outer_body() {
             circle(d = outer_diameter, $fn = 100);
             union() {
                 // Cross that defines the basic flat sides
-                square(size = [100, 5], center = true);           // horizontal bar
+                square(size = [100, cross_bar_height], center = true); // horizontal bar
                 square(size = [body_width, 100], center = true);  // vertical bar
             }
         }
