@@ -26,7 +26,8 @@ hyphens only. No spaces, underscores or capital letters.
    - `README.md` – description, parameters, print settings, safety notes.
 3. Optionally add exported files to `builds/<model-name>/`
    (`<model-name>-<preset>.stl` or `.3mf`) and photos to
-   `docs/<model-name>/`.
+   `docs/<model-name>/`. CI renders every preset on each pull request; you
+   can take the STLs from the `stl-builds` artifact of the workflow run.
 4. Add the model to the list in the main [README](README.md).
 5. Open a pull request.
 
@@ -70,3 +71,4 @@ and focused; pull requests are merged without squashing.
 - Fill in the pull request template.
 - Describe what changed and why; add a render or photo where useful.
 - Make sure all file names follow the naming convention.
+- The `render` and `Build site (Hugo)` checks must pass; `main` is protected.
