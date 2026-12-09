@@ -67,7 +67,7 @@ openscad -o builds/europlug-schuko-adapter-10mm-collar.stl \
   -P "10mm Collar" \
   src/europlug-schuko-adapter/europlug-schuko-adapter.scad
 ```
-More Customizer notes are in the [main README](../../README.md#nutzung).
+More Customizer notes are in the [main README](../../README.md#usage).
 
 ## License
 [CC-BY-4.0](../../LICENSE)
