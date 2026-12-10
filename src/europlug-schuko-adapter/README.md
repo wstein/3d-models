@@ -69,7 +69,7 @@ compensate for printer tolerance (typically ±0.1–0.2 mm) via the parameters.
 
 ## Usage
 ```bash
-openscad -o builds/europlug-schuko-adapter-10mm-collar.stl \
+./scripts/openscad.sh -o builds/europlug-schuko-adapter/europlug-schuko-adapter-10mm-collar.stl \
   -p src/europlug-schuko-adapter/europlug-schuko-adapter.json \
   -P "10mm Collar" \
   src/europlug-schuko-adapter/europlug-schuko-adapter.scad

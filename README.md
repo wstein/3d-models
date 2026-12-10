@@ -28,6 +28,7 @@ CI run into `builds/` and commit them with your pull request.
 - `libraries/` – BOSL2 etc. as git submodules
 - `docs/` – photos and notes
 - `site/` – Hugo site for the GitHub Pages 3D preview (`scripts/prepare-site.sh` feeds it)
+- `scripts/openscad.sh` – runs OpenSCAD from `PATH`, or from the official image when it is not installed
 - `.github/workflows/` – auto-render via GitHub Actions
 
 ## Usage
@@ -36,8 +37,10 @@ Naming: all files and folders use **hyphen-case**
 (e.g. `europlug-schuko-adapter.scad`).
 
 ### Requirements
-- [OpenSCAD](https://openscad.org/) 2021.01 or newer
-  (the Customizer is included since 2021.01)
+- [OpenSCAD](https://openscad.org/) 2021.01 or newer on `PATH`.
+  [`scripts/openscad.sh`](scripts/openscad.sh) uses that binary.
+  The whr OpenSCAD image already provides it. If `openscad` is missing,
+  the script runs `openscad/openscad:latest` with Docker.
 - Optional: git submodules for libraries (`git submodule update --init`)
 
 ### Customize in the Customizer
@@ -52,17 +55,17 @@ Naming: all files and folders use **hyphen-case**
 ### Export from the command line
 ```bash
 # With default values
-openscad -o builds/europlug-schuko-adapter.stl \
+./scripts/openscad.sh -o builds/europlug-schuko-adapter/europlug-schuko-adapter.stl \
   src/europlug-schuko-adapter/europlug-schuko-adapter.scad
 
 # With a preset from the JSON file
-openscad -o builds/europlug-schuko-adapter-10mm-collar.stl \
+./scripts/openscad.sh -o builds/europlug-schuko-adapter/europlug-schuko-adapter-10mm-collar.stl \
   -p src/europlug-schuko-adapter/europlug-schuko-adapter.json \
   -P "10mm Collar" \
   src/europlug-schuko-adapter/europlug-schuko-adapter.scad
 
 # Override a single parameter
-openscad -o builds/test.stl -D adapter_height=12 \
+./scripts/openscad.sh -o builds/test.stl -D adapter_height=12 \
   src/europlug-schuko-adapter/europlug-schuko-adapter.scad
 ```
 
