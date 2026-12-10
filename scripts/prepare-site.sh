@@ -16,10 +16,22 @@ for scad in src/*/*.scad; do
   json="${scad%.scad}.json"
   readme="$(dirname "$scad")/README.md"
 
-  # First paragraph after the heading of the model README
+  # First paragraph after the heading, and the first blockquote (print / safety note).
   desc=""
+  note=""
   if [ -f "$readme" ]; then
     desc=$(awk 'NR>1 && /^$/ {if (p) exit; next} NR>1 && !/^[#>|!]/ {p=1; printf "%s ", $0}' "$readme" | sed 's/ *$//')
+    note=$(awk '
+      /^>/ {
+        sub(/^>[[:space:]]?/, "")
+        gsub(/\*\*/, "")
+        note = (note ? note " " : "") $0
+        seen = 1
+        next
+      }
+      seen { exit }
+      END { printf "%s", note }
+    ' "$readme")
   fi
 
   variants=$(jq -n '[{label:"Default", slug:""}]')
@@ -46,8 +58,8 @@ for scad in src/*/*.scad; do
       '. + [{label:$v.label, stl:$stl, png:$png}]' <<<"$out")
   done < <(jq -c '.[]' <<<"$variants")
 
-  models=$(jq --arg n "$name" --arg d "$desc" --arg r "src/$(basename "$(dirname "$scad")")" --argjson v "$out" \
-    '. + [{name:$n, description:$d, path:$r, variants:$v}]' <<<"$models")
+  models=$(jq --arg n "$name" --arg d "$desc" --arg note "$note" --arg r "src/$(basename "$(dirname "$scad")")" --argjson v "$out" \
+    '. + [{name:$n, description:$d, note:$note, path:$r, variants:$v}]' <<<"$models")
 done
 echo "$models" > site/data/models.json
 echo "Wrote site/data/models.json:" >&2

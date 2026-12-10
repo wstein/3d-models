@@ -5,7 +5,8 @@ Europlug (2.5 A) in a Schuko socket recess.
 
 > **Safety notice:** Purely a mechanical aid, **not a certified electrical
 > adapter**. Europlug is limited to 2.5 A. Do not use for high loads or for
-> continuous operation with heat build-up. Use at your own risk.
+> continuous operation with heat build-up. Use at your own risk. Print in
+> PETG, ABS or ASA. No PLA under load.
 
 ![Preview of the Europlug-Schuko adapter](../../docs/europlug-schuko-adapter/preview.png)
 

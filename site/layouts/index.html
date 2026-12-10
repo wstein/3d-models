@@ -20,8 +20,6 @@
   <p>{{ .Site.Params.description }}</p>
   <p><a href="{{ .Site.Params.repo }}">Source on GitHub</a> · Licensed under
     <a href="{{ .Site.Params.repo }}/blob/main/LICENSE">CC-BY-4.0</a></p>
-  <p class="note"><strong>Note:</strong> mechanical aids only, not certified electrical adapters.
-    Print in PETG, ABS or ASA &ndash; no PLA under load.</p>
 </header>
 <main>
 {{ range hugo.Data.models }}
@@ -29,6 +27,7 @@
 <section class="model">
   <h2>{{ $m.name }}</h2>
   {{ with $m.description }}<p>{{ . }}</p>{{ end }}
+  {{ with $m.note }}<p class="note">{{ . }}</p>{{ end }}
   <div class="viewer" data-base="{{ printf "stl/%s/" $m.name | relURL }}"
        data-initial="{{ (index $m.variants 0).stl }}">
     <noscript>
