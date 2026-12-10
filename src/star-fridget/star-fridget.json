@@ -1,0 +1,14 @@
+{
+    "fileFormatVersion": "1",
+    "parameterSets": {
+        "Fridge": {
+            "innermost_ring_radius": "8",
+            "inter_ring_radial_distance": "2.5",
+            "outermost_ring_radius": "25",
+            "ring_vertical_thickness": "6",
+            "handle_radius": "2.4",
+            "handle_height": "14",
+            "signature_size": "5"
+        }
+    }
+}
