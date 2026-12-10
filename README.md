@@ -6,8 +6,8 @@ customizable (OpenSCAD Customizer) and released under the
 
 **[Browse the models with interactive 3D preview →](https://wstein.github.io/3d-models/)**
 
-> **Note:** The models are purely mechanical aids and not certified
-> electrical adapters.
+> **Note:** See each model for material and safety notes. The europlug
+> adapter is a mechanical aid, not a certified electrical product.
 
 ## Models
 | Preview | Model | Description |
