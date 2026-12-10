@@ -43,17 +43,33 @@ jobs:
             echo "::endgroup::"
           }
 
+          render_part_meshes() {
+            local base=$1
+            shift
+            [ -f "$parts_json" ] || return 0
+            local part id
+            while IFS= read -r part; do
+              id=$(jq -r '.id' <<<"$part")
+              echo "::group::$name part $id ($base)"
+              ./scripts/openscad.sh "$@" -D "render_part=\"$id\"" -o "$out/${base}-part-${id}.stl" "$scad"
+              echo "::endgroup::"
+            done < <(jq -c '.parts[]' "$parts_json")
+          }
+
           for scad in src/*/*.scad; do
             name=$(basename "$scad" .scad)
             out="builds/$name"
             prev="previews/$name"
             json="${scad%.scad}.json"
+            parts_json="${scad%.scad}.parts.json"
             mkdir -p "$out" "$prev"
             render_mesh "$out/$name.stl" "$prev/$name.png"
+            render_part_meshes "$name"
             if [ -f "$json" ]; then
               while IFS= read -r preset; do
                 slug=$(echo "$preset" | tr '[:upper:]' '[:lower:]' | tr -cs 'a-z0-9' '-' | sed 's/^-//;s/-$//')
                 render_mesh "$out/$name-$slug.stl" "$prev/$name-$slug.png" -p "$json" -P "$preset"
+                render_part_meshes "$name-$slug" -p "$json" -P "$preset"
               done < <(jq -r '.parameterSets | keys[]' "$json")
             fi
           done

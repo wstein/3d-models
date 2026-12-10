@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Collects models, STLs and preview images into the Hugo site (site/).
-# Reads: src/*/*.scad (+ .json presets), builds/<model>/*.stl, previews/<model>/*.png
+# Reads: src/*/*.scad (+ .json presets, optional .parts.json),
+#        builds/<model>/*.stl, previews/<model>/*.png
 # Writes: site/data/models.json, site/static/stl/, site/static/previews/ (generated, git-ignored)
 set -euo pipefail
 cd "$(dirname "$0")/.."
@@ -14,6 +15,7 @@ models='[]'
 for scad in src/*/*.scad; do
   name=$(basename "$scad" .scad)
   json="${scad%.scad}.json"
+  parts_json="${scad%.scad}.parts.json"
   readme="$(dirname "$scad")/README.md"
 
   # First paragraph after the heading, and the first blockquote (print / safety note).
@@ -54,8 +56,22 @@ for scad in src/*/*.scad; do
       cp "previews/$name/$base.png" "site/static/previews/$name/"
       png="$base.png"
     fi
-    out=$(jq --argjson v "$v" --arg stl "$base.stl" --arg png "$png" \
-      '. + [{label:$v.label, stl:$stl, png:$png}]' <<<"$out")
+    parts='[]'
+    if [ -f "$parts_json" ]; then
+      while IFS= read -r part; do
+        pid=$(jq -r '.id' <<<"$part")
+        plabel=$(jq -r '.label' <<<"$part")
+        pfile="$base-part-$pid.stl"
+        if [ -f "builds/$name/$pfile" ]; then
+          cp "builds/$name/$pfile" "site/static/stl/$name/"
+          parts=$(jq --arg l "$plabel" --arg s "$pfile" '. + [{label:$l, stl:$s}]' <<<"$parts")
+        else
+          echo "skip missing builds/$name/$pfile" >&2
+        fi
+      done < <(jq -c '.parts[]' "$parts_json")
+    fi
+    out=$(jq --argjson v "$v" --arg stl "$base.stl" --arg png "$png" --argjson parts "$parts" \
+      '. + [{label:$v.label, stl:$stl, png:$png, parts:$parts}]' <<<"$out")
   done < <(jq -c '.[]' <<<"$variants")
 
   models=$(jq --arg n "$name" --arg d "$desc" --arg note "$note" --arg r "src/$(basename "$(dirname "$scad")")" --argjson v "$out" \

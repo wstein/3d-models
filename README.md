@@ -23,7 +23,7 @@ changing a model, copy the fresh STLs from the `stl-builds` artifact of the
 CI run into `builds/` and commit them with your pull request.
 
 ## Structure
-- `src/` – source code (.scad) and Customizer presets (.json)
+- `src/` – source code (.scad), Customizer presets (.json), and optional part lists (`.parts.json`)
 - `builds/` – exported STL/3MF
 - `libraries/` – BOSL2 etc. as git submodules
 - `docs/` – photos and notes

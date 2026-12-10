@@ -1,0 +1,8 @@
+{
+    "parts": [
+        {"id": "star", "label": "Star"},
+        {"id": "infill", "label": "Infill"},
+        {"id": "handle", "label": "Handle"},
+        {"id": "ball", "label": "Ball"}
+    ]
+}

@@ -43,6 +43,13 @@
     </div>
     {{ end }}
   </div>
+  {{ range $v := $m.variants }}
+  {{ with $v.parts }}
+  <p class="parts">{{ $v.label }} parts:
+    {{ range . }}<a href="{{ printf "stl/%s/%s" $m.name .stl | relURL }}" download>{{ .label }}</a>{{ end }}
+  </p>
+  {{ end }}
+  {{ end }}
   <p><a href="{{ $.Site.Params.repo }}/tree/main/{{ $m.path }}">Source, parameters and print notes</a></p>
 </section>
 {{ end }}

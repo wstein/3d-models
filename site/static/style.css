@@ -13,3 +13,5 @@ a { color: var(--accent); }
 .variant { display:flex; align-items:center; gap:.4rem; border:1px solid var(--border); border-radius:.5rem; padding:.2rem .4rem .2rem .2rem; }
 .variant button { font:inherit; color:inherit; background:transparent; border:0; padding:.25rem .6rem; border-radius:.35rem; cursor:pointer; }
 .variant button.active { background:var(--accent); color:#fff; }
+.parts { font-size:.9rem; margin:.15rem 0 .6rem; }
+.parts a { margin-right:.75rem; }

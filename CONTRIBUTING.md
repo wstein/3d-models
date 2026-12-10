@@ -23,6 +23,11 @@ hyphens only. No spaces, underscores or capital letters.
 2. Create a folder `src/<model-name>/` containing:
    - `<model-name>.scad` – the parametric source.
    - `<model-name>.json` – Customizer presets (parameter sets).
+   - `<model-name>.parts.json` – optional extra meshes. Each entry is
+     `{"id","label"}`. CI sets `render_part` to `id` and writes
+     `builds/<model>/<model>-part-<id>.stl` beside every preset. The site
+     links those files as downloads and does not put them in the variant
+     switcher. Preset names must not slugify to `part` or to `part-<id>`.
    - `README.md` – description, parameters, print settings, safety notes.
 3. Optionally add exported files to `builds/<model-name>/`
    (`<model-name>-<preset>.stl` or `.3mf`) and photos to
@@ -37,9 +42,10 @@ hyphens only. No spaces, underscores or capital letters.
 src/my-new-model/
 ├── my-new-model.scad
 ├── my-new-model.json
+├── my-new-model.parts.json   # optional
 └── README.md
-builds/my-new-model/        # optional, exported STL/3MF
-docs/my-new-model/          # optional, photos and notes
+builds/my-new-model/          # optional, exported STL/3MF
+docs/my-new-model/            # optional, photos and notes
 ```
 
 ### `.scad` guidelines
