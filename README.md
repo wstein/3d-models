@@ -13,6 +13,7 @@ customizable (OpenSCAD Customizer) and released under the
 | Preview | Model | Description |
 | --- | --- | --- |
 | <a href="https://wstein.github.io/3d-models/"><img src="docs/europlug-schuko-adapter/preview.png" alt="Preview of europlug-schuko-adapter" width="160"></a> | [`europlug-schuko-adapter`](https://wstein.github.io/3d-models/) | Mechanical stabilizing adapter for Europlug in Schuko sockets ([source](src/europlug-schuko-adapter/)) |
+| <a href="https://wstein.github.io/3d-models/"><img src="docs/star-fridget/preview.png" alt="Preview of star-fridget" width="160"></a> | [`star-fridget`](src/star-fridget/) | Nested star fridge magnet with a handle and a ball ([source](src/star-fridget/)) |
 
 ## 3D preview
 An interactive 3D viewer for all models and presets is published with
@@ -70,8 +71,9 @@ Naming: all files and folders use **hyphen-case**
 ```
 
 ### Print recommendations
-- Material: **PETG, ABS or ASA**. **No PLA** under load or heat.
-- Use heat-resistant filament; see the model's README for details.
+- Follow the model's README. The europlug adapter needs PETG, ABS or ASA,
+  and PLA is a poor choice there under load or heat. A decorative print
+  such as star-fridget can use PLA.
 
 ## Contributing
 See [CONTRIBUTING.md](CONTRIBUTING.md) and the
