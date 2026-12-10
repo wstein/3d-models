@@ -1,0 +1,4 @@
+# bat defaults of the whr dev container., shipped by whr-init into <whr-repo>/config/; edit it there; whr-config update brings new versions.
+# ansi theme: works in dark and light terminals. No --paging: bat pages only when the output is longer than the screen.
+--style=numbers,changes
+--theme=ansi

@@ -1,0 +1,37 @@
+// anchorage-seed: 10
+{
+  "$schema": "https://github.com/fastfetch-cli/fastfetch/raw/dev/doc/json_schema.json",
+  "display": { "color": { "keys": "cyan", "title": "cyan" } },
+  "logo": { "type": "file", "source": "$HOME/.config/fastfetch/anchorage-logo.txt", "color": { "1": "cyan", "2": "blue", "3": "yellow", "4": "magenta", "5": "red" }, "padding": { "right": 3 } },
+  "modules": [
+    "title",
+    { "type": "separator", "string": "─" },
+    { "type": "command", "key": "Host", "text": "sh \"${XDG_CONFIG_HOME:-$HOME/.config}/fastfetch/anchorage-info\" host" },
+    { "type": "command", "key": "Engine", "text": "sh \"${XDG_CONFIG_HOME:-$HOME/.config}/fastfetch/anchorage-info\" engine" },
+    "os",
+    "kernel",
+    { "type": "command", "key": "Container up", "text": "sh \"${XDG_CONFIG_HOME:-$HOME/.config}/fastfetch/anchorage-info\" up" },
+    "packages",
+    { "type": "command", "key": "Shell", "text": "printf '%s\\n' \"${WHR_GREET_SHELL:-${SHELL##*/}}\"" },
+    "terminal",
+    "cpu",
+    "memory",
+    "swap",
+    "disk",
+    "localip",
+    "locale",
+    "break",
+    { "type": "custom", "format": "Anchorage Workspace", "outputColor": "1;35" },
+    { "type": "custom", "format": "───────────────────", "outputColor": "0" },
+    { "type": "command", "key": "Workspace", "keyColor": "blue", "text": "sh \"${XDG_CONFIG_HOME:-$HOME/.config}/fastfetch/anchorage-info\" workspace" },
+    { "type": "command", "key": "Git", "keyColor": "blue", "text": "sh \"${XDG_CONFIG_HOME:-$HOME/.config}/fastfetch/anchorage-info\" git" },
+    { "type": "command", "key": "Commit", "keyColor": "blue", "text": "sh \"${XDG_CONFIG_HOME:-$HOME/.config}/fastfetch/anchorage-info\" commit" },
+    { "type": "command", "key": "Smoke", "keyColor": "blue", "text": "sh \"${XDG_CONFIG_HOME:-$HOME/.config}/fastfetch/anchorage-info\" smoke" },
+    { "type": "command", "key": "Auth", "keyColor": "blue", "text": "sh \"${XDG_CONFIG_HOME:-$HOME/.config}/fastfetch/anchorage-info\" auth" },
+    { "type": "command", "key": "Login hint", "keyColor": "blue", "text": "sh \"${XDG_CONFIG_HOME:-$HOME/.config}/fastfetch/anchorage-info\" auth-hint" },
+    { "type": "command", "key": "Agents", "keyColor": "blue", "text": "sh \"${XDG_CONFIG_HOME:-$HOME/.config}/fastfetch/anchorage-info\" agents" },
+    { "type": "command", "key": "Bundles", "keyColor": "blue", "text": "sh \"${XDG_CONFIG_HOME:-$HOME/.config}/fastfetch/anchorage-info\" bundles" },
+    { "type": "command", "key": "Toolbox", "keyColor": "blue", "text": "sh \"${XDG_CONFIG_HOME:-$HOME/.config}/fastfetch/anchorage-info\" toolbox" },
+    { "type": "command", "key": "Languages", "keyColor": "blue", "text": "sh \"${XDG_CONFIG_HOME:-$HOME/.config}/fastfetch/anchorage-info\" langs-image" }
+  ]
+}

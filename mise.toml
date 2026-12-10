@@ -1,0 +1,5 @@
+# Tools of THIS Workspace (project tools). The standard tool set of the dev container (claude, codex, gh, ripgrep, ...) comes from
+# whr itself and is not listed here. whr-lock pins these versions into mise.lock (run it after a change); commit both files.
+[tools]
+# node = "22"
+# go = "1.24"

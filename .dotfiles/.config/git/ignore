@@ -1,0 +1,2 @@
+# global git ignore of the container (delivered to ~/.config/git/ignore; git reads it when core.excludesFile is unset)
+.worktrees/

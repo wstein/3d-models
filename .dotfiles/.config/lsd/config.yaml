@@ -1,0 +1,19 @@
+# lsd (used by ll la lt, aliases in whr.fish and .bash_aliases, interactive shells only; ls stays ls). Based on wstein/.config.
+color:
+  # never, auto, always (auto: no escape codes when piped)
+  when: auto
+  theme: default
+icons:
+  # needs a Nerd Font in the terminal; set to never otherwise
+  when: auto
+  theme: fancy
+  separator: " "
+# grid, tree, oneline
+layout: oneline
+# default, short, bytes
+size: short
+# rwx, octal
+permission: rwx
+hyperlink: never
+no-symlink: false
+symlink-arrow: ⇒

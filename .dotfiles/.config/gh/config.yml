@@ -1,0 +1,5 @@
+# gh config - shipped by whr-init into <whr-repo>/config/; edit it there; whr-config update brings new versions. No hosts.yml: log in with `gh auth login` per workspace.
+git_protocol: https
+prompt: enabled
+pager: cat
+editor:

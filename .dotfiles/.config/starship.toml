@@ -1,0 +1,140 @@
+# starship.toml - prompt of the whr dev container. shipped by whr-init into <whr-repo>/config/ (STARSHIP_CONFIG points at it);
+# edit it there; whr-config update brings new versions. Plain ASCII/Unicode, no Nerd Font needed.
+# Dracula palette, two lines: path/git on the left, status/duration/time on the right; user@host and shell on line two.
+"$schema" = 'https://starship.rs/config-schema.json'
+
+command_timeout = 500
+add_newline = false
+palette = "dracula"
+format = """
+$directory$git_branch$git_commit$git_status$rust$nodejs$golang[/](bold foreground)$fill[/](bold foreground)$status$cmd_duration$time
+$username${hostname}$jobs$container$shell$character"""
+
+[palettes.dracula]
+background = "#282a36"
+current_line = "#44475a"
+foreground = "#f8f8f2"
+comment = "#6272a4"
+cyan = "#8be9fd"
+green = "#50fa7b"
+orange = "#ffb86c"
+pink = "#ff79c6"
+purple = "#bd93f9"
+red = "#ff5555"
+yellow = "#f1fa8c"
+
+[fill]
+symbol = "~"
+style = "bold cyan"
+
+[directory]
+truncation_length = 3
+truncate_to_repo = false
+home_symbol = "~"
+fish_style_pwd_dir_length = 2
+style = "bold cyan"
+repo_root_style = "bold blue"
+before_repo_root_style = "dimmed cyan"
+format = "[$path]($style)[$read_only]($read_only_style) "
+read_only = " (ro)"
+
+[git_branch]
+symbol = ""
+format = "on [$symbol$branch(:$remote_branch)]($style) "
+style = "bold pink"
+
+[git_commit]
+format = "[$hash]($style) "
+only_detached = true
+
+[git_status]
+format = '[($all_status )($ahead_behind )]($style)'
+style = "orange"
+conflicted = "⚡${count}"
+ahead = "↑${count}"
+behind = "↓${count}"
+diverged = "[↓${behind_count}↑${ahead_count}](lightred)"
+up_to_date = "[✓](green)"
+untracked = "[?${count}](yellow)"
+stashed = "[${count}](cyan)"
+modified = "[!${count}](pink)"
+staged = "[+${count}](green)"
+renamed = "[»${count}](yellow)"
+deleted = "[✘${count}](lightred)"
+
+[cmd_duration]
+min_time = 3_000
+format = " [took $duration]($style)"
+style = "bold yellow"
+
+[status]
+disabled = false
+pipestatus = true
+map_symbol = true
+symbol = "❌"
+success_symbol = ""
+not_executable_symbol = "🚫"
+signal_symbol = "⚡"
+sigint_symbol = "✋"
+format = "[$symbol $common_meaning$signal_name$maybe_int]($style) "
+pipestatus_format = "\\[$pipestatus\\] => [$symbol $common_meaning$signal_name$maybe_int]($style) "
+style = "bold red"
+
+[time]
+disabled = false
+format = ' [$time]($style)'
+style = "bold foreground"
+
+[username]
+show_always = true
+format = "[$user]($style)"
+style_user = "bold cyan"
+style_root = "bold red"
+
+[hostname]
+ssh_only = false
+ssh_symbol = "@"
+format = "[@$hostname]($style) "
+style = "bold cyan"
+
+[shell]
+disabled = false
+
+[container]
+format = "[$name]($style) "
+style = "dimmed comment"
+
+[jobs]
+symbol = "&"
+
+[character]
+success_symbol = "[>](bold green)"
+error_symbol = "[>](bold red)"
+
+# language modules only when the project file is in the folder
+[rust]
+symbol = "rust "
+format = "[$symbol($version)]($style) "
+detect_files = ["Cargo.toml"]
+detect_extensions = []
+detect_folders = []
+style = "bold red"
+
+[nodejs]
+symbol = "node "
+format = "[$symbol($version)]($style) "
+detect_files = ["package.json"]
+detect_extensions = []
+detect_folders = []
+style = "bold green"
+
+[golang]
+symbol = "go "
+format = "[$symbol($version)]($style) "
+detect_files = ["go.mod"]
+detect_extensions = []
+detect_folders = []
+style = "bold cyan"
+
+[package]
+disabled = true

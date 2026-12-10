@@ -1,0 +1,16 @@
+# ~/.config/helix/config.toml - shipped by whr-init into <whr-repo>/config/; edit it there; whr-config update brings new versions.
+# No plugins and no language servers here: language servers come per project with mise (the mise.toml of the workspace).
+theme = "default"   # ANSI colours of the terminal
+
+[editor]
+line-number = "relative"
+mouse = true
+bufferline = "multiple"
+auto-pairs = true
+
+[editor.cursor-shape]
+insert = "bar"
+normal = "block"
+
+[editor.soft-wrap]
+enable = false

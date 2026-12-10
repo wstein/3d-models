@@ -1,0 +1,8 @@
+# ripgreprc - ripgrep defaults of the whr dev container (RIPGREP_CONFIG_PATH). shipped by whr-init into <whr-repo>/config/; edit it there; whr-config update brings new versions.
+--smart-case
+--hidden
+--glob=!.git/
+--glob=!target/
+--glob=!node_modules/
+--max-columns=200
+--max-columns-preview

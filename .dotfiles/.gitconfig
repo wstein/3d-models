@@ -1,0 +1,19 @@
+# ~/.gitconfig - shipped by whr-init into <whr-repo>/config/; edit it there; whr-config update brings new versions.
+# No identity and no credential helper here: whr-up writes the host identity into ~/.config/git/config (git reads it besides this file; keys set here win); agents set another one per commit with `git -c user.name=... -c user.email=...`.
+# The editor follows $EDITOR/$VISUAL (hx in the whr container); core.editor is not set.
+[init]
+	defaultBranch = main
+[pull]
+	rebase = true
+[rebase]
+	autoStash = true
+[push]
+	autoSetupRemote = true
+[rerere]
+	enabled = true
+[fetch]
+	prune = true
+[diff]
+	colorMoved = default
+[merge]
+	conflictstyle = zdiff3
