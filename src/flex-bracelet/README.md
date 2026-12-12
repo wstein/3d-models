@@ -28,7 +28,7 @@ narrows towards the top and bottom, and stretches to pass over the hand.
 | `contact_width` | Width of the wave on the top and bottom faces. |
 | `middle_width` | Width of the wave at mid height. |
 | `wave_pitch` | Length of one wave. The wave count follows from it. |
-| `fin_lean` | Slant of the waves, -50 to 50 degrees, 40 by default. |
+| `fin_lean` | Slant of the waves, -40 to 40 degrees, 30 by default. |
 | `wall_width` | True wall thickness. Set it to your slicer's line width. Where the wall leans or the profile is steep, the outline in a layer is wider. |
 | `first_layer_width`, `first_layer_height` | Wider wall on the bed. Keep the width at or above the first layer line width. |
 
