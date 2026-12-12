@@ -3,9 +3,8 @@
 // height profile (how far the waves swing from bottom to top). The inner side
 // is sized from the wrist, so the narrowest opening is wrist + fit_ease.
 //
-// render_part "all" is the bracelet. "coupon" is an arc of it, to test material
-// and settings before printing the whole band. "vase" is a filled body for the
-// slicer's spiral vase mode, which prints its outline as one continuous wall.
+// render_part "all" is the bracelet. "vase" is a filled body for the slicer's
+// spiral vase mode, which prints its outline as one continuous wall.
 //
 // Author: Werner Stein
 // License: CC-BY-4.0
@@ -37,8 +36,7 @@ layer_step = 0.5;          // [0.1:0.05:1]
 first_layer_width = 0.52;  // [0.3:0.01:2] Wall on the bed, not below the first layer line width
 first_layer_height = 0.2;  // [0.1:0.04:0.4]
 turn_segments = 8;         // [4:1:24] Points per turn of the wave
-render_part = "all";       // [all, coupon, vase]
-coupon_angle = 60;         // [20:5:180] Arc of the test segment, degrees
+render_part = "all";       // [all, vase]
 
 table_size = 720;
 
@@ -230,13 +228,5 @@ module vase_body() {
 
 if (render_part == "vase")
     vase_body();
-else if (render_part == "coupon")
-    intersection() {
-        spring_ring();
-        linear_extrude(height = band_height, convexity = 2)
-            polygon(concat([[0, 0]], [for (i = [0 : 8])
-                2 * (wrist_a + middle_width + wave_pitch)
-                * [cos(i * coupon_angle / 8), sin(i * coupon_angle / 8)]]));
-    }
 else
     spring_ring();
