@@ -3,13 +3,14 @@
     "parameterSets": {
         "Small": {
             "wrist_circumference": "155",
-            "hand_circumference": "195",
-            "wave_count": "33"
+            "hand_circumference": "195"
         },
         "Large": {
             "wrist_circumference": "185",
-            "hand_circumference": "225",
-            "wave_count": "39"
+            "hand_circumference": "225"
+        },
+        "Round": {
+            "shape": "circle"
         }
     }
 }
