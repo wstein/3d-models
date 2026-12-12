@@ -1,6 +1,7 @@
 // Flex Bracelet, new design: one wavy wall around the wrist.
-// The wave is widest at mid height. The inner side is sized from the wrist, so
-// the narrowest opening is wrist + fit_ease.
+// The inner and outer side have their own height profile (how far the waves
+// swing from bottom to top). The inner side is sized from the wrist, so the
+// narrowest opening is wrist + fit_ease.
 //
 // Author: Werner Stein
 // License: CC-BY-4.0
@@ -10,7 +11,9 @@ wrist_circumference = 170; // [100:1:260]
 fit_ease = 2;              // [0:0.5:20] Added to the wrist for the inner opening
 hand_circumference = 210;  // [120:1:320] Fit check only, does not change the size
 
-/* [Band] */
+/* [Shape] */
+inner_profile = "sine";    // [sine, round, flat]
+outer_profile = "sine";    // [sine, round, flat]
 band_height = 12.7;        // [4:0.1:40]
 
 /* [Wave] */
@@ -41,10 +44,19 @@ wave_count = round(middle_length / wave_pitch);
 wave_length = middle_length / wave_count;
 turn_width = wave_length / 4;          // Half width of one turn along the band
 
-function swing(z) = swing_min + (swing_max - swing_min) * sin(180 * z / band_height);
+// 0 at the rims, 1 at mid height (flat: 1 everywhere).
+function profile_value(kind, z) =
+    let (x = 2 * z / band_height - 1, c = 0.9, edge = sqrt(1 - c * c))
+    kind == "flat" ? 1 :
+    kind == "round" ? (sqrt(1 - c * c * x * x) - edge) / (1 - edge) :
+    cos(90 * x);
+
+function swing(kind, z) = swing_min + (swing_max - swing_min) * profile_value(kind, z);
 
 // --- Checks ----------------------------------------------------------------
 
+assert(len([for (p = [inner_profile, outer_profile])
+            if (p == "sine" || p == "round" || p == "flat") p]) == 2, "unknown profile");
 assert(hand_circumference >= wrist_circumference, "the hand is smaller than the wrist");
 assert(swing_min >= wall_width / 2, "swing at the rims is too small for this wall");
 assert(wave_length / 2 * wrist_radius / middle_radius > wall_width,
@@ -53,8 +65,8 @@ assert(wave_length / 2 * wrist_radius / middle_radius > wall_width,
 // Rough guided-beam estimate of the strain while passing over the hand.
 wave_stretch = max(0, hand_circumference - inner_circumference) / wave_count;
 function strain(depth) = 3 * wall_width * (wave_stretch / 2) / (depth * depth);
-rim_strain = strain(2 * swing_min);
-mid_strain = strain(2 * swing_max);
+rim_strain = strain(swing(inner_profile, 0) + swing(outer_profile, 0));
+mid_strain = strain(swing(inner_profile, band_height / 2) + swing(outer_profile, band_height / 2));
 
 echo(inner_circumference = inner_circumference,
      inner_diameter = 2 * wrist_radius,
@@ -62,15 +74,15 @@ echo(inner_circumference = inner_circumference,
      wave_count = wave_count,
      strain_percent_mid_and_rim = [100 * mid_strain, 100 * rim_strain]);
 if (rim_strain > 0.04)
-    echo("WARNING: the rims may not stretch over the hand. Raise rim_swing.");
+    echo("WARNING: the rims may not stretch over the hand. Raise rim_swing or use a flat profile.");
 
 // --- Geometry --------------------------------------------------------------
 
 // Rounded zigzag at height z: an outer and an inner half-ellipse turn per wave,
 // joined by straight legs.
 function centerline(z) =
-    let (a_in = swing(z),
-         a_out = swing(z),
+    let (a_in = swing(inner_profile, z),
+         a_out = swing(outer_profile, z),
          h = turn_width,
          b_in = min(h, a_in),
          b_out = min(h, a_out),
