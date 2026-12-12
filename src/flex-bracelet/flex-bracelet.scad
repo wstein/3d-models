@@ -1,125 +1,181 @@
-// Flex Bracelet
-// Parametric fidget bracelet: one closed band of U-shaped springs that
-// stretches over the hand and relaxes on the wrist. Prints flat, no supports.
+// Flex Bracelet: one wavy wall around the wrist, printed flat without supports.
+// The band is a circle or an oval. The inner and outer side have their own
+// height profile (how far the waves swing from bottom to top). The inner side
+// is sized from the wrist, so the narrowest opening is wrist + fit_ease.
 //
-// render_part "all" is the bracelet. "coupon" is a short straight piece of the
-// same spring, to test material and settings before printing the whole band.
+// render_part "all" is the bracelet. "coupon" is an arc of it, to test material
+// and settings before printing the whole band.
 //
 // Author: Werner Stein
 // License: CC-BY-4.0
 
-/* [Size] */
-wrist_circumference = 170;   // [100:1:260] Inner circumference at rest
-hand_circumference = 210;    // [120:1:320] Widest part of the hand with the thumb tucked in
+/* [Wrist] */
+wrist_circumference = 170; // [100:1:260]
+fit_ease = 2;              // [0:0.5:20] Added to the wrist for the inner opening
+hand_circumference = 210;  // [120:1:320] Fit check only, does not change the size
 
-/* [Spring] */
-wave_count = 36;             // [12:1:80] Number of springs around the band
-wave_depth = 7;              // [3:0.5:15] Radial travel of the centerline
-wall_width = 0.84;           // [0.4:0.02:2] Two 0.42 mm lines
+/* [Shape] */
+shape = "oval";    // [circle, oval]
+oval_ratio = 1.2;          // [1:0.05:2] Width / depth of an oval
+inner_profile = "round";    // [sine, round, flat]
+outer_profile = "round";    // [sine, round, flat]
+band_height = 12.7;        // [4:0.1:40]
 
-/* [Band] */
-band_height = 8;             // [3:0.5:30]
-edge_relief = 0.1;           // [0:0.02:0.3] Width removed per side on the first and last 0.2 mm
+/* [Width] */
+// Wall trough to crest, outer edges included.
+contact_width = 5;         // [2:0.5:20] At the top and bottom faces (print bed)
+middle_width = 12;          // [2:0.5:25] At mid height, not less than contact_width
 
-/* [Advanced] */
-render_part = "all";         // [all, coupon]
-coupon_waves = 6;            // [2:1:12]
-arc_segments = 12;           // [4:1:48] Segments per half turn
+/* [Wave] */
+wave_pitch = 2.6;          // [1.5:0.1:10] Target length of one wave
+fin_lean = 40;             // [-60:1:60] Slant of the waves from vertical, degrees
 
-edge_height = 0.2;
-rest_inner_radius = wrist_circumference / (2 * PI);
-center_radius = rest_inner_radius + wall_width / 2 + wave_depth / 2;
-wave_length = 2 * PI * center_radius / wave_count;
-bend_radius = wave_length / 4;
-// Wavelength shrinks toward the inside of the ring.
-inner_wave_length = wave_length * (center_radius - wave_depth / 2) / center_radius;
+/* [Print] */
+wall_width = 0.42;         // [0.3:0.02:2]
+layer_step = 0.5;          // [0.1:0.05:1]
+turn_segments = 8;         // [4:1:24] Points per turn of the wave
+render_part = "all";       // [all, coupon]
+coupon_angle = 60;         // [20:5:180] Arc of the test segment, degrees
 
-// Opening each wave needs to pass the hand, and a rough guided-beam strain.
-wave_stretch = (hand_circumference - wrist_circumference) / wave_count;
-strain = 3 * wall_width * (wave_stretch / 2) / (wave_depth * wave_depth);
+table_size = 720;
 
+// --- Base curves -----------------------------------------------------------
+
+inner_circumference = wrist_circumference + fit_ease;
+q = shape == "oval" ? oval_ratio : 1;
+
+// Ramanujan: ellipse perimeter = semi_depth * unit_perimeter(width / depth).
+function unit_perimeter(q) = PI * (3 * (q + 1) - sqrt((3 * q + 1) * (q + 3)));
+
+wrist_b = inner_circumference / unit_perimeter(q);  // Semi-depth
+wrist_a = q * wrist_b;                                 // Semi-width
+
+// --- Swing and waves -------------------------------------------------------
+
+// Swing of the wall centerline to each side of the middle line.
+swing_max = (middle_width - wall_width) / 2;
+swing_min = (contact_width - wall_width) / 2;
+// The wall centerline at the largest swing touches the wrist curve.
+middle_offset = swing_max + wall_width / 2;
+
+// Point on the middle line for the ellipse parameter phi, and its normal.
+function normal_at(phi) =
+    let (n = [wrist_b * cos(phi), wrist_a * sin(phi)]) n / norm(n);
+function middle_at(phi) =
+    [wrist_a * cos(phi), wrist_b * sin(phi)] + middle_offset * normal_at(phi);
+
+// Arc length of the middle line, to space the waves evenly on an oval.
+function running_sum(v, i = 0, acc = 0, out = [0]) =
+    i == len(v) ? out : running_sum(v, i + 1, acc + v[i], concat(out, [acc + v[i]]));
+
+phi_length = running_sum([for (i = [0 : table_size - 1])
+    norm(middle_at((i + 1) * 360 / table_size) - middle_at(i * 360 / table_size))]);
+middle_length = phi_length[table_size];
+length_to_phi = [for (i = [0 : table_size]) [phi_length[i], i * 360 / table_size]];
+// Inverse table with even steps, so each later lookup is a single index.
+phi_table = [for (i = [0 : table_size]) lookup(i * middle_length / table_size, length_to_phi)];
+
+function phi_at(s) =
+    let (x = (s / middle_length - floor(s / middle_length)) * table_size,
+         i = floor(x))
+    phi_table[i] + (x - i) * (phi_table[i + 1] - phi_table[i]);
+
+wave_count = round(middle_length / wave_pitch);
+wave_length = middle_length / wave_count;
+turn_width = wave_length / 4;          // Half width of one turn along the band
+
+// 0 at the rims, 1 at mid height (flat: 1 everywhere).
+function profile_value(kind, z) =
+    let (x = 2 * z / band_height - 1, c = 0.9, edge = sqrt(1 - c * c))
+    kind == "flat" ? 1 :
+    kind == "round" ? (sqrt(1 - c * c * x * x) - edge) / (1 - edge) :
+    cos(90 * x);
+
+function swing(kind, z) = swing_min + (swing_max - swing_min) * profile_value(kind, z);
+
+// --- Checks ----------------------------------------------------------------
+
+assert(shape == "circle" || shape == "oval", "unknown shape");
+assert(len([for (p = [inner_profile, outer_profile])
+            if (p == "sine" || p == "round" || p == "flat") p]) == 2, "unknown profile");
 assert(hand_circumference >= wrist_circumference, "the hand is smaller than the wrist");
-assert(wave_depth >= wave_length / 2, "wave_depth is too small for this wave_count; raise it or add waves");
-assert(inner_wave_length / 2 - wall_width >= 0.6, "springs would fuse; use fewer waves or a thinner wall");
-assert(band_height > 2 * edge_height, "band_height is too small");
+assert(contact_width >= 2 * wall_width, "contact_width is too small for this wall");
+assert(middle_width >= contact_width, "middle_width is smaller than contact_width");
+// Waves are closest on the inner side, where the curve is tightest.
+tightest_radius = wrist_b * wrist_b / wrist_a;
+assert(wave_length / 2 * tightest_radius / (tightest_radius + middle_offset) > wall_width,
+       "waves would fuse; raise wave_pitch or use a thinner wall");
 
-echo(rest_inner_diameter = 2 * rest_inner_radius,
-     outer_diameter = 2 * (center_radius + wave_depth / 2 + wall_width / 2),
-     wave_stretch = wave_stretch,
-     estimated_strain_percent = 100 * strain);
-if (strain > 0.04)
-    echo("WARNING: high estimated strain. Use more waves, a deeper wave or a thinner wall.");
+// Rough guided-beam estimate of the strain while passing over the hand.
+wave_stretch = max(0, hand_circumference - inner_circumference) / wave_count;
+function strain(depth) = 3 * wall_width * (wave_stretch / 2) / (depth * depth);
+rim_strain = strain(swing(inner_profile, 0) + swing(outer_profile, 0));
+mid_strain = strain(swing(inner_profile, band_height / 2) + swing(outer_profile, band_height / 2));
 
-// Centerline of one wave as [position along the band, radial offset]:
-// outer U-turn, straight leg, inner U-turn, straight leg to the next wave.
-function wave_points(k) =
-    let (x0 = k * wave_length, r = bend_radius, top = wave_depth / 2 - r)
-    concat(
-        [for (i = [0 : arc_segments - 1])
-            let (a = 180 - i * 180 / arc_segments)
-            [x0 + r + r * cos(a), top + r * sin(a)]],
-        [for (i = [0 : arc_segments - 1])
-            let (a = 180 + i * 180 / arc_segments)
-            [x0 + 3 * r + r * cos(a), -top + r * sin(a)]]
+echo(inner_circumference = inner_circumference,
+     inner_size = [2 * wrist_a, 2 * wrist_b],
+     outer_size = [2 * (wrist_a + middle_offset + swing_max),
+                   2 * (wrist_b + middle_offset + swing_max)],
+     wave_count = wave_count,
+     strain_percent_mid_and_rim = [100 * mid_strain, 100 * rim_strain]);
+if (rim_strain > 0.04)
+    echo("WARNING: the rims may not stretch over the hand. Raise contact_width.");
+
+// --- Geometry --------------------------------------------------------------
+
+// Rounded zigzag at height z: an outer and an inner half-ellipse turn per wave,
+// joined by straight legs.
+function centerline(z) =
+    let (a_in = swing(inner_profile, z),
+         a_out = swing(outer_profile, z),
+         h = turn_width,
+         b_in = min(h, a_in),
+         b_out = min(h, a_out),
+         slide = z * tan(fin_lean))
+    [for (k = [0 : wave_count - 1], side = [0, 1], i = [0 : turn_segments - 1])
+        let (t = i * 180 / turn_segments,
+             s = slide + k * wave_length + (2 * side + 1) * h - h * cos(t),
+             phi = phi_at(s),
+             p = middle_at(phi),
+             n = normal_at(phi),
+             v = side == 0 ? a_out - b_out + b_out * sin(t)
+                           : -(a_in - b_in) - b_in * sin(t))
+        p + v * n];
+
+// Both faces of the wall: first the outward offset, then the inward one.
+function section(z) =
+    let (p = centerline(z), n = len(p),
+         normals = [for (i = [0 : n - 1])
+             let (e = p[(i + 1) % n] - p[(i + n - 1) % n]) [e[1], -e[0]] / norm(e)])
+    concat([for (i = [0 : n - 1]) [each p[i] + wall_width / 2 * normals[i], z]],
+           [for (i = [0 : n - 1]) [each p[i] - wall_width / 2 * normals[i], z]]);
+
+module spring_ring() {
+    layers = ceil(band_height / layer_step);
+    n = wave_count * 2 * turn_segments;
+    points = [for (l = [0 : layers]) each section(l * band_height / layers)];
+    // Point index: layer l, face f (0 outward, 1 inward), position i.
+    function id(l, f, i) = l * 2 * n + f * n + i % n;
+    faces = concat(
+        [for (l = [0 : layers - 1], i = [0 : n - 1])
+            [id(l, 0, i), id(l + 1, 0, i), id(l + 1, 0, i + 1), id(l, 0, i + 1)]],
+        [for (l = [0 : layers - 1], i = [0 : n - 1])
+            [id(l, 1, i), id(l, 1, i + 1), id(l + 1, 1, i + 1), id(l + 1, 1, i)]],
+        [for (i = [0 : n - 1])
+            [id(layers, 0, i + 1), id(layers, 0, i), id(layers, 1, i), id(layers, 1, i + 1)]],
+        [for (i = [0 : n - 1])
+            [id(0, 0, i), id(0, 0, i + 1), id(0, 1, i + 1), id(0, 1, i)]]
     );
-
-function path(waves) = [for (k = [0 : waves - 1]) each wave_points(k)];
-
-// Unit normal at point i of a closed or open path.
-function normal(p, i, closed) =
-    let (n = len(p),
-         a = closed ? p[(i + n - 1) % n] : p[max(i - 1, 0)],
-         b = closed ? p[(i + 1) % n] : p[min(i + 1, n - 1)],
-         // The closed path wraps around by the full band length.
-         wa = closed && i == 0 ? [wave_count * wave_length, 0] : [0, 0],
-         wb = closed && i == n - 1 ? [wave_count * wave_length, 0] : [0, 0],
-         d = (b + wb) - (a - wa))
-    [-d[1], d[0]] / norm(d);
-
-function offset_path(p, off, closed) =
-    [for (i = [0 : len(p) - 1]) p[i] + off * normal(p, i, closed)];
-
-// Wrap [position, offset] around the ring.
-function to_ring(q) =
-    let (a = q[0] / center_radius * 180 / PI, r = center_radius + q[1])
-    [r * cos(a), r * sin(a)];
-
-module ring_profile(width) {
-    p = path(wave_count);
-    n = len(p);
-    outer = [for (q = offset_path(p, width / 2, true)) to_ring(q)];
-    inner = [for (q = offset_path(p, -width / 2, true)) to_ring(q)];
-    polygon(concat(outer, inner),
-            [[for (i = [0 : n - 1]) i], [for (i = [0 : n - 1]) n + i]]);
+    polyhedron(points, faces, convexity = 12);
 }
 
-// Straight piece with a grip tab at each end.
-module coupon_profile(width) {
-    p = concat(path(coupon_waves), [[coupon_waves * wave_length, wave_depth / 2 - bend_radius]]);
-    left = offset_path(p, width / 2, false);
-    right = offset_path(p, -width / 2, false);
-    polygon(concat(left, [for (i = [len(p) - 1 : -1 : 0]) right[i]]));
-
-    tab = 8;
-    for (x = [-tab, coupon_waves * wave_length - width / 2])
-        translate([x + (x < 0 ? width / 2 : 0), -wave_depth / 2 - wall_width / 2])
-            square([tab, wave_depth + wall_width]);
-}
-
-// Extrude the profile, slightly narrower on the first and last edge_height.
-module band() {
-    slabs = [
-        [0, edge_height, wall_width - 2 * edge_relief],
-        [edge_height, band_height - edge_height, wall_width],
-        [band_height - edge_height, band_height, wall_width - 2 * edge_relief]
-    ];
-    for (s = slabs)
-        translate([0, 0, s[0]])
-            linear_extrude(height = s[1] - s[0], convexity = 10)
-                if (render_part == "coupon")
-                    coupon_profile(s[2]);
-                else
-                    ring_profile(s[2]);
-}
-
-band();
+if (render_part == "coupon")
+    intersection() {
+        spring_ring();
+        linear_extrude(height = band_height, convexity = 2)
+            polygon(concat([[0, 0]], [for (i = [0 : 8])
+                2 * (wrist_a + middle_width + wave_pitch)
+                * [cos(i * coupon_angle / 8), sin(i * coupon_angle / 8)]]));
+    }
+else
+    spring_ring();
