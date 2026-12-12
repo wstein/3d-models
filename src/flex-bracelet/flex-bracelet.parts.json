@@ -1,6 +1,5 @@
 {
     "parts": [
-        {"id": "coupon", "label": "Test segment"},
         {"id": "vase", "label": "Spiral vase mode"}
     ]
 }
