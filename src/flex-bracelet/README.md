@@ -38,6 +38,18 @@ OpenSCAD prints sizes and a rough strain estimate to the console.
 `render_part = "coupon"` (published as `flex-bracelet-part-coupon.stl`) is an
 arc of the band. Print it first and flex it to check material and settings.
 
+## Spiral vase mode
+`render_part = "vase"` (published as `flex-bracelet-part-vase.stl`) looks like
+a solid disc on purpose. In the slicer set:
+
+- **Spiral vase** on, **bottom layers 0**.
+- **Line width** 0.45 mm.
+
+The result is one continuous wall without seams. The slicer extrudes a fixed
+width, so leaning or steep areas are thinner than in the normal model, and
+overhangs get less support. Use `sine` profiles and little or no `fin_lean`
+for this mode. It has not been test printed.
+
 ## Print notes
 - **Material:** PETG.
 - **Orientation:** Flat on the bed. No supports.
