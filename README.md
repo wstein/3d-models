@@ -14,6 +14,7 @@ customizable (OpenSCAD Customizer) and released under the
 | --- | --- | --- |
 | <a href="https://wstein.github.io/3d-models/"><img src="docs/europlug-schuko-adapter/preview.png" alt="Preview of europlug-schuko-adapter" width="160"></a> | [`europlug-schuko-adapter`](https://wstein.github.io/3d-models/) | Mechanical stabilizing adapter for Europlug in Schuko sockets ([source](src/europlug-schuko-adapter/)) |
 | <a href="https://wstein.github.io/3d-models/"><img src="docs/star-fridget/preview.png" alt="Preview of star-fridget" width="160"></a> | [`star-fridget`](src/star-fridget/) | Nested star fridge magnet with a handle and a ball ([source](src/star-fridget/)) |
+| <a href="https://wstein.github.io/3d-models/"><img src="docs/flex-bracelet/preview.png" alt="Preview of flex-bracelet" width="160"></a> | [`flex-bracelet`](src/flex-bracelet/) | Fidget bracelet made of one closed band of springs ([source](src/flex-bracelet/)) |
 
 ## 3D preview
 An interactive 3D viewer for all models and presets is published with
