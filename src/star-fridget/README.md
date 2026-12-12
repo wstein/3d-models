@@ -69,7 +69,10 @@ All values are in mm. The default preset is the large star.
 ## Print notes
 - **Material:** PLA or PETG.
 - **Orientation:** Bottom face on the bed, handle pointing up. No supports.
-- **Colors:** Load the part STLs as one plate (they share an origin) and assign a filament to each. The slabs from `render-parts.sh` are the alternative when the whole magnet is one color per height band.
+- **Colors:** Open `star-fridget.3mf` from the site: it holds the star, infill,
+  handle and ball as separate parts, so assign a filament to each. Bambu Studio
+  says the file is not from Bambu Lab and loads geometry and color only; that
+  is expected. The slabs from `render-parts.sh` are the alternative when the whole magnet is one color per height band.
 - **Signature:** Turn on `enable_signature` for a shallow mark in the first layer.
 
 ## Usage

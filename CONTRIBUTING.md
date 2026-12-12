@@ -28,8 +28,10 @@ hyphens only. No spaces, underscores or capital letters.
      `builds/<model>/<model>-part-<id>.stl` beside every preset. The site
      links those files as downloads and does not put them in the variant
      switcher. CI renders a 3MF beside every STL for the site; do not commit
-     those. A hand-saved slicer project named `<model>-<id>.3mf` can be
-     committed and is linked beside that part. Preset names must not slugify to `part` or to `part-<id>`.
+     those. If the parts make up the whole model, add `"combine_3mf": true`:
+     the model's 3MF then holds them as separate parts. A hand-saved slicer
+     project named `<model>-<id>.3mf` can be committed and is linked beside
+     that part. Preset names must not slugify to `part` or to `part-<id>`.
    - `README.md` – description, parameters, print settings, safety notes.
 3. Optionally add exported files to `builds/<model-name>/`
    (`<model-name>-<preset>.stl` or `.3mf`) and photos to
