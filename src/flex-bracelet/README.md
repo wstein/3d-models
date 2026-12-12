@@ -1,44 +1,51 @@
 # Flex Bracelet
 
-A parametric fidget bracelet made of one closed band of U-shaped springs. It
-stretches over the hand, relaxes on the wrist, and can be squeezed and twisted.
+A parametric fidget bracelet made of one wavy wall. It is widest at mid height,
+narrows towards the top and bottom, and stretches to pass over the hand.
 
 > Print in PETG; PLA is likely to crack. This is a toy, not jewelry rated for
 > skin contact or load. Take it off if it pinches or leaves marks, and keep it
 > away from small children. It has not been test printed yet.
 
+![Preview of flex-bracelet](../../docs/flex-bracelet/preview.png)
+
 ## Variants (presets)
-| Preset | Wrist / hand circumference | Waves |
+| Preset | Wrist / hand circumference | Shape |
 | --- | --- | --- |
-| `Small` | 155 / 195 mm | 33 |
-| Default (medium) | 170 / 210 mm | 36 |
-| `Large` | 185 / 225 mm | 39 |
+| Default (medium) | 170 / 210 mm | oval |
+| `Small` | 155 / 195 mm | oval |
+| `Large` | 185 / 225 mm | oval |
+| `Round` | 170 / 210 mm | circle |
 
 ## Parameters
 | Parameter | Effect |
 | --- | --- |
-| `wrist_circumference` | Inner size at rest. |
-| `hand_circumference` | Size it has to stretch to. |
-| `wave_count` | More springs mean less bending in each one. |
-| `wave_depth` | Deeper springs stretch more easily and widen the band. |
-| `wall_width` | Thinner is softer. Keep it a multiple of your line width. |
+| `wrist_circumference`, `fit_ease` | The narrowest inner opening is their sum. |
+| `hand_circumference` | Fit check only; it does not change the size. |
+| `shape`, `oval_ratio` | Circle or oval. |
+| `inner_profile`, `outer_profile` | How each side swells: `sine`, `round` or `flat`. |
 | `band_height` | Height of the band. |
-| `edge_relief` | Slightly narrows the first and last 0.2 mm. |
+| `contact_width` | Width of the wave on the top and bottom faces. |
+| `middle_width` | Width of the wave at mid height. |
+| `wave_pitch` | Length of one wave. The wave count follows from it. |
+| `fin_lean` | Slant of the waves. |
+| `wall_width` | Set it to your slicer's line width. |
+| `first_layer_width`, `first_layer_height` | Wider wall on the bed. Keep the width at or above the first layer line width. |
 
-OpenSCAD prints the estimated strain to the console. It is a rough figure;
-above 4 % the model adds a warning.
+OpenSCAD prints sizes and a rough strain estimate to the console.
 
 ## Test segment
-`render_part = "coupon"` (published as `flex-bracelet-part-coupon.stl`) is six
-springs between two tabs. For the default size, pull it about 7 mm longer
-several times. If it cracks or stays stretched, change the material or raise
-`wave_depth`.
+`render_part = "coupon"` (published as `flex-bracelet-part-coupon.stl`) is an
+arc of the band. Print it first and flex it to check material and settings.
 
 ## Print notes
 - **Material:** PETG.
 - **Orientation:** Flat on the bed. No supports.
-- **Slicer:** 0.2 mm layers, two 0.42 mm lines for the wall. Check in the
-  preview that the wall is continuous.
+- **Slicer:** 0.2 mm layers, 0.4 mm nozzle, 0.42 mm line width, **Arachne**
+  wall generator. The wall measures about 0.41 mm, so the classic generator may
+  leave gaps.
+- **Overhang:** The `round` profile is much steeper than `sine` near the top and
+  bottom. Lower `middle_width` if the wall still droops.
 
 ## License
 [CC-BY-4.0](../../LICENSE)
