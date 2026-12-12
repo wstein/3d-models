@@ -40,13 +40,18 @@
     <div class="variant">
       <button type="button" data-stl="{{ $v.stl }}"{{ if eq $i 0 }} class="active"{{ end }}>{{ $v.label }}</button>
       <a href="{{ printf "stl/%s/%s" $m.name $v.stl | relURL }}" download>STL</a>
+      {{ with $v.mf }}<a href="{{ printf "stl/%s/%s" $m.name . | relURL }}" download>3MF</a>{{ end }}
     </div>
     {{ end }}
   </div>
   {{ range $v := $m.variants }}
   {{ with $v.parts }}
   <p class="parts">{{ $v.label }} parts:
-    {{ range . }}<a href="{{ printf "stl/%s/%s" $m.name .stl | relURL }}" download>{{ .label }}</a>{{ end }}
+    {{ range . }}<span>{{ .label }}:
+      <a href="{{ printf "stl/%s/%s" $m.name .stl | relURL }}" download>STL</a>
+      {{ with .mf }}<a href="{{ printf "stl/%s/%s" $m.name . | relURL }}" download>3MF</a>{{ end }}
+      {{ with .project }}<a href="{{ printf "stl/%s/%s" $m.name . | relURL }}" download>Bambu project</a>{{ end }}
+    </span>{{ end }}
   </p>
   {{ end }}
   {{ end }}

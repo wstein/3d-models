@@ -1,7 +1,9 @@
 #!/usr/bin/env bash
-# Collects models, STLs and preview images into the Hugo site (site/).
+# Collects models, STLs, 3MFs and preview images into the Hugo site (site/).
 # Reads: src/*/*.scad (+ .json presets, optional .parts.json),
-#        builds/<model>/*.stl, previews/<model>/*.png
+#        builds/<model>/*.stl and *.3mf, previews/<model>/*.png
+#        A hand-saved slicer project builds/<model>/<model>-<part id>.3mf is
+#        linked beside that part.
 # Writes: site/data/models.json, site/static/stl/, site/static/previews/ (generated, git-ignored)
 set -euo pipefail
 cd "$(dirname "$0")/.."
@@ -10,6 +12,13 @@ rm -rf site/static/stl site/static/previews
 mkdir -p site/data site/static/stl site/static/previews
 
 slugify() { echo "$1" | tr '[:upper:]' '[:lower:]' | tr -cs 'a-z0-9' '-' | sed 's/^-//;s/-$//'; }
+
+# Copy an optional download into the site and print its name, or nothing.
+copy_optional() {
+  [ -f "$1" ] || return 0
+  cp "$1" "$2/"
+  basename "$1"
+}
 
 models='[]'
 for scad in src/*/*.scad; do
@@ -51,6 +60,7 @@ for scad in src/*/*.scad; do
     stl="builds/$name/$base.stl"
     [ -f "$stl" ] || { echo "skip missing $stl" >&2; continue; }
     cp "$stl" "site/static/stl/$name/"
+    mf=$(copy_optional "builds/$name/$base.3mf" "site/static/stl/$name")
     png=""
     if [ -f "previews/$name/$base.png" ]; then
       cp "previews/$name/$base.png" "site/static/previews/$name/"
@@ -64,14 +74,17 @@ for scad in src/*/*.scad; do
         pfile="$base-part-$pid.stl"
         if [ -f "builds/$name/$pfile" ]; then
           cp "builds/$name/$pfile" "site/static/stl/$name/"
-          parts=$(jq --arg l "$plabel" --arg s "$pfile" '. + [{label:$l, stl:$s}]' <<<"$parts")
+          pmf=$(copy_optional "builds/$name/$base-part-$pid.3mf" "site/static/stl/$name")
+          project=$(copy_optional "builds/$name/$base-$pid.3mf" "site/static/stl/$name")
+          parts=$(jq --arg l "$plabel" --arg s "$pfile" --arg m "$pmf" --arg pr "$project" \
+            '. + [{label:$l, stl:$s, mf:$m, project:$pr}]' <<<"$parts")
         else
           echo "skip missing builds/$name/$pfile" >&2
         fi
       done < <(jq -c '.parts[]' "$parts_json")
     fi
-    out=$(jq --argjson v "$v" --arg stl "$base.stl" --arg png "$png" --argjson parts "$parts" \
-      '. + [{label:$v.label, stl:$stl, png:$png, parts:$parts}]' <<<"$out")
+    out=$(jq --argjson v "$v" --arg stl "$base.stl" --arg png "$png" --arg mf "$mf" --argjson parts "$parts" \
+      '. + [{label:$v.label, stl:$stl, mf:$mf, png:$png, parts:$parts}]' <<<"$out")
   done < <(jq -c '.[]' <<<"$variants")
 
   models=$(jq --arg n "$name" --arg d "$desc" --arg note "$note" --arg r "src/$(basename "$(dirname "$scad")")" --argjson v "$out" \
