@@ -18,10 +18,13 @@ inner_profile = "round";    // [sine, round, flat]
 outer_profile = "round";    // [sine, round, flat]
 band_height = 12.7;        // [4:0.1:40]
 
+/* [Width] */
+// Wall trough to crest, outer edges included.
+contact_width = 5;         // [2:0.5:20] At the top and bottom faces (print bed)
+middle_width = 12;          // [2:0.5:25] At mid height, not less than contact_width
+
 /* [Wave] */
 wave_pitch = 2.6;          // [1.5:0.1:10] Target length of one wave
-swing_ratio = 0.77;        // [0.2:0.01:3] Largest swing per side / wave_pitch
-rim_swing = 0.25;          // [0.1:0.05:1] Swing at top and bottom / largest swing
 fin_lean = 40;             // [-60:1:60] Slant of the waves from vertical, degrees
 
 /* [Print] */
@@ -44,8 +47,9 @@ wrist_a = q * wrist_b;                                 // Semi-width
 
 // --- Swing and waves -------------------------------------------------------
 
-swing_max = swing_ratio * wave_pitch;
-swing_min = rim_swing * swing_max;
+// Swing of the wall centerline to each side of the middle line.
+swing_max = (middle_width - wall_width) / 2;
+swing_min = (contact_width - wall_width) / 2;
 // The wall centerline at the largest swing touches the wrist curve.
 middle_offset = swing_max + wall_width / 2;
 
@@ -90,7 +94,8 @@ assert(shape == "circle" || shape == "oval", "unknown shape");
 assert(len([for (p = [inner_profile, outer_profile])
             if (p == "sine" || p == "round" || p == "flat") p]) == 2, "unknown profile");
 assert(hand_circumference >= wrist_circumference, "the hand is smaller than the wrist");
-assert(swing_min >= wall_width / 2, "swing at the rims is too small for this wall");
+assert(contact_width >= 2 * wall_width, "contact_width is too small for this wall");
+assert(middle_width >= contact_width, "middle_width is smaller than contact_width");
 // Waves are closest on the inner side, where the curve is tightest.
 tightest_radius = wrist_b * wrist_b / wrist_a;
 assert(wave_length / 2 * tightest_radius / (tightest_radius + middle_offset) > wall_width,
@@ -109,7 +114,7 @@ echo(inner_circumference = inner_circumference,
      wave_count = wave_count,
      strain_percent_mid_and_rim = [100 * mid_strain, 100 * rim_strain]);
 if (rim_strain > 0.04)
-    echo("WARNING: the rims may not stretch over the hand. Raise rim_swing or use a flat profile.");
+    echo("WARNING: the rims may not stretch over the hand. Raise contact_width.");
 
 // --- Geometry --------------------------------------------------------------
 
