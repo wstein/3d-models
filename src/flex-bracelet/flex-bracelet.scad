@@ -31,7 +31,7 @@ wave_pitch = 2.6;          // [1.5:0.1:10] Target length of one wave
 fin_lean = 40;             // [-60:1:60] Slant of the waves from vertical, degrees
 
 /* [Print] */
-wall_width = 0.42;         // [0.3:0.02:2]
+wall_width = 0.42;         // [0.3:0.01:2] True wall thickness, also when leaning
 layer_step = 0.5;          // [0.1:0.05:1]
 first_layer_width = 0.52;  // [0.3:0.01:2] Wall on the bed, not below the first layer line width
 first_layer_height = 0.2;  // [0.1:0.04:0.4]
@@ -103,9 +103,11 @@ assert(len([for (p = [inner_profile, outer_profile])
 assert(hand_circumference >= wrist_circumference, "the hand is smaller than the wrist");
 assert(contact_width >= 2 * wall_width, "contact_width is too small for this wall");
 assert(middle_width >= contact_width, "middle_width is smaller than contact_width");
+// A leaning wall is cut at an angle, so its outline in one layer is wider.
+lean_width = wall_width / cos(fin_lean);
 // Waves are closest on the inner side, where the curve is tightest.
 tightest_radius = wrist_b * wrist_b / wrist_a;
-assert(wave_length / 2 * tightest_radius / (tightest_radius + middle_offset) > wall_width,
+assert(wave_length / 2 * tightest_radius / (tightest_radius + middle_offset) > lean_width,
        "waves would fuse; raise wave_pitch or use a thinner wall");
 
 // Rough guided-beam estimate of the strain while passing over the hand.
@@ -142,23 +144,31 @@ function centerline(z) =
              n = normal_at(phi),
              v = side == 0 ? a_out - b_out + b_out * sin(t)
                            : -(a_in - b_in) - b_in * sin(t))
-        p + v * n];
+        [p + v * n, n]];
 
 function unit(v) = v / norm(v);
 
 // Offset of a corner that keeps both neighboring edges exactly 1 away.
 function miter(a, b) = (a + b) / (1 + a * b);
 
+// Widening that keeps the true thickness when the waves slide with height:
+// none where the wall runs along the band, 1 / cos(fin_lean) across it.
+function lean_factor(normal, middle_normal) =
+    let (tangent = [-middle_normal[1], middle_normal[0]],
+         shift = tan(fin_lean) * (unit(normal) * tangent))
+    sqrt(1 + shift * shift);
+
 // Both faces of the wall: first the outward offset, then the inward one.
 function section(z) =
     let (w = z <= first_layer_height ? first_layer_width : wall_width,
-         p = centerline(z),
+         line = centerline(z),
+         p = [for (q = line) q[0]],
          n = len(p),
          edge = [for (i = [0 : n - 1])
              let (e = unit(p[(i + 1) % n] - p[i])) [e[1], -e[0]]],
          offsets = [for (i = [0 : n - 1])
              let (m = miter(edge[(i + n - 1) % n], edge[i]))
-             w / 2 * m])
+             w / 2 * lean_factor(m, line[i][1]) * m])
     concat([for (i = [0 : n - 1]) [each p[i] + offsets[i], z]],
            [for (i = [0 : n - 1]) [each p[i] - offsets[i], z]]);
 
