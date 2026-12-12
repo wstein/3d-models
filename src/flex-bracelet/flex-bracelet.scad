@@ -4,7 +4,8 @@
 // is sized from the wrist, so the narrowest opening is wrist + fit_ease.
 //
 // render_part "all" is the bracelet. "coupon" is an arc of it, to test material
-// and settings before printing the whole band.
+// and settings before printing the whole band. "vase" is a filled body for the
+// slicer's spiral vase mode, which prints its outline as one continuous wall.
 //
 // Author: Werner Stein
 // License: CC-BY-4.0
@@ -36,7 +37,7 @@ layer_step = 0.5;          // [0.1:0.05:1]
 first_layer_width = 0.52;  // [0.3:0.01:2] Wall on the bed, not below the first layer line width
 first_layer_height = 0.2;  // [0.1:0.04:0.4]
 turn_segments = 8;         // [4:1:24] Points per turn of the wave
-render_part = "all";       // [all, coupon]
+render_part = "all";       // [all, coupon, vase]
 coupon_angle = 60;         // [20:5:180] Arc of the test segment, degrees
 
 table_size = 720;
@@ -203,7 +204,33 @@ module spring_ring() {
     polyhedron(points, faces, convexity = 12);
 }
 
-if (render_part == "coupon")
+// Spiral vase mode: the slicer traces the outline, half a line inside it, so the
+// outline sits half a wall outside the centerline. The line width is fixed by
+// the slicer, so lean and profile slope cannot be compensated here.
+function vase_outline(z) =
+    let (p = centerline(z), n = len(p),
+         edge = [for (i = [0 : n - 1])
+             let (e = unit(p[(i + 1) % n] - p[i])) [e[1], -e[0]]])
+    [for (i = [0 : n - 1])
+        [each p[i] + wall_width / 2 * miter(edge[(i + n - 1) % n], edge[i]), z]];
+
+module vase_body() {
+    layers = ceil(band_height / layer_step);
+    n = wave_count * 2 * turn_segments;
+    points = [for (l = [0 : layers]) each vase_outline(l * band_height / layers)];
+    function id(l, i) = l * n + i % n;
+    faces = concat(
+        [for (l = [0 : layers - 1], i = [0 : n - 1])
+            [id(l, i), id(l + 1, i), id(l + 1, i + 1), id(l, i + 1)]],
+        [[for (i = [n - 1 : -1 : 0]) id(layers, i)]],
+        [[for (i = [0 : n - 1]) id(0, i)]]
+    );
+    polyhedron(points, faces, convexity = 12);
+}
+
+if (render_part == "vase")
+    vase_body();
+else if (render_part == "coupon")
     intersection() {
         spring_ring();
         linear_extrude(height = band_height, convexity = 2)
