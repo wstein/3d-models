@@ -1,5 +1,5 @@
 // Flex Bracelet, new design: one wavy wall around the wrist.
-// The inner and outer side have their own shape (circle or oval) and their own
+// The band is a circle or an oval. The inner and outer side have their own
 // height profile (how far the waves swing from bottom to top). The inner side
 // is sized from the wrist, so the narrowest opening is wrist + fit_ease.
 //
@@ -12,11 +12,10 @@ fit_ease = 2;              // [0:0.5:20] Added to the wrist for the inner openin
 hand_circumference = 210;  // [120:1:320] Fit check only, does not change the size
 
 /* [Shape] */
-inner_shape = "circle";    // [circle, oval]
-outer_shape = "circle";    // [circle, oval]
-oval_ratio = 1.3;          // [1:0.05:2] Width / depth of an oval
-inner_profile = "sine";    // [sine, round, flat]
-outer_profile = "sine";    // [sine, round, flat]
+shape = "oval";    // [circle, oval]
+oval_ratio = 1.2;          // [1:0.05:2] Width / depth of an oval
+inner_profile = "round";    // [sine, round, flat]
+outer_profile = "round";    // [sine, round, flat]
 band_height = 12.7;        // [4:0.1:40]
 
 /* [Wave] */
@@ -27,7 +26,7 @@ fin_lean = 40;             // [-60:1:60] Slant of the waves from vertical, degre
 
 /* [Print] */
 wall_width = 0.42;         // [0.3:0.02:2]
-layer_step = 0.2;          // [0.1:0.05:1]
+layer_step = 0.5;          // [0.1:0.05:1]
 turn_segments = 8;         // [4:1:24] Points per turn of the wave
 
 table_size = 720;
@@ -35,21 +34,13 @@ table_size = 720;
 // --- Base curves -----------------------------------------------------------
 
 inner_circumference = wrist_circumference + fit_ease;
-q_in = inner_shape == "oval" ? oval_ratio : 1;
-q_out = outer_shape == "oval" ? oval_ratio : 1;
+q = shape == "oval" ? oval_ratio : 1;
 
 // Ramanujan: ellipse perimeter = semi_depth * unit_perimeter(width / depth).
 function unit_perimeter(q) = PI * (3 * (q + 1) - sqrt((3 * q + 1) * (q + 3)));
 
-wrist_b = inner_circumference / unit_perimeter(q_in);  // Semi-depth
-wrist_a = q_in * wrist_b;                              // Semi-width
-
-// Smallest aligned outer ellipse that contains the wrist curve.
-outer_b = max(wrist_b, wrist_a / q_out);
-outer_a = q_out * outer_b;
-
-// Radius of an aligned ellipse in direction theta.
-function polar_radius(a, b, theta) = a * b / norm([b * cos(theta), a * sin(theta)]);
+wrist_b = inner_circumference / unit_perimeter(q);  // Semi-depth
+wrist_a = q * wrist_b;                                 // Semi-width
 
 // --- Swing and waves -------------------------------------------------------
 
@@ -95,8 +86,7 @@ function swing(kind, z) = swing_min + (swing_max - swing_min) * profile_value(ki
 
 // --- Checks ----------------------------------------------------------------
 
-assert(inner_shape == "circle" || inner_shape == "oval", "unknown inner_shape");
-assert(outer_shape == "circle" || outer_shape == "oval", "unknown outer_shape");
+assert(shape == "circle" || shape == "oval", "unknown shape");
 assert(len([for (p = [inner_profile, outer_profile])
             if (p == "sine" || p == "round" || p == "flat") p]) == 2, "unknown profile");
 assert(hand_circumference >= wrist_circumference, "the hand is smaller than the wrist");
@@ -114,8 +104,8 @@ mid_strain = strain(swing(inner_profile, band_height / 2) + swing(outer_profile,
 
 echo(inner_circumference = inner_circumference,
      inner_size = [2 * wrist_a, 2 * wrist_b],
-     outer_size = [2 * (outer_a + middle_offset + swing_max),
-                   2 * (outer_b + middle_offset + swing_max)],
+     outer_size = [2 * (wrist_a + middle_offset + swing_max),
+                   2 * (wrist_b + middle_offset + swing_max)],
      wave_count = wave_count,
      strain_percent_mid_and_rim = [100 * mid_strain, 100 * rim_strain]);
 if (rim_strain > 0.04)
@@ -138,11 +128,7 @@ function centerline(z) =
              phi = phi_at(s),
              p = middle_at(phi),
              n = normal_at(phi),
-             theta = atan2(p[1], p[0]),
-             // Extra reach where the outer shape is wider than the inner one.
-             gap = polar_radius(outer_a, outer_b, theta)
-                   - polar_radius(wrist_a, wrist_b, theta),
-             v = side == 0 ? gap + a_out - b_out + b_out * sin(t)
+             v = side == 0 ? a_out - b_out + b_out * sin(t)
                            : -(a_in - b_in) - b_in * sin(t))
         p + v * n];
 
