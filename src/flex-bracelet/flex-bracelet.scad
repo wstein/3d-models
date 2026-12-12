@@ -17,8 +17,8 @@ hand_circumference = 210;  // [120:1:320] Fit check only, does not change the si
 /* [Shape] */
 shape = "oval";    // [circle, oval]
 oval_ratio = 1.2;          // [1:0.05:2] Width / depth of an oval
-inner_profile = "round";    // [sine, round, flat]
-outer_profile = "round";    // [sine, round, flat]
+inner_profile = "sine";     // [sine, round, flat]
+outer_profile = "sine";     // [sine, round, flat]
 band_height = 12.7;        // [4:0.1:40]
 
 /* [Width] */
