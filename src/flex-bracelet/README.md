@@ -39,16 +39,21 @@ OpenSCAD prints sizes and a rough strain estimate to the console.
 arc of the band. Print it first and flex it to check material and settings.
 
 ## Spiral vase mode
-`render_part = "vase"` (published as `flex-bracelet-part-vase.stl`) looks like
-a solid disc on purpose. In the slicer set:
+The vase body looks like a solid disc on purpose: the slicer prints only its
+outline, as one continuous wall without seams.
 
-- **Spiral vase** on, **bottom layers 0**.
-- **Line width** 0.45 mm.
+[`flex-bracelet-vase.3mf`](../../builds/flex-bracelet/flex-bracelet-vase.3mf)
+is a test printed Bambu Studio project with these settings, ready to slice:
 
-The result is one continuous wall without seams. The slicer extrudes a fixed
-width, so leaning or steep areas are thinner than in the normal model, and
-overhangs get less support. Use `sine` profiles and little or no `fin_lean`
-for this mode. It has not been test printed.
+- **Printer and material:** Bambu Lab A1 mini, 0.4 mm nozzle, PETG.
+- **Model:** default size, `round` profiles, `fin_lean` 30, `wall_width` 0.42.
+- **Slicer:** 0.2 mm layers, 0.42 mm outer line, **spiral vase** on,
+  **0 bottom and top layers**, no brim.
+
+For other sizes or printers, export `render_part = "vase"` (published as
+`flex-bracelet-part-vase.stl`, `wall_width` 0.45) and use the same settings.
+Keep the outer line width equal to `wall_width`. The slicer extrudes a fixed
+width, so leaning or steep areas are thinner than in the normal model.
 
 ## Print notes
 - **Material:** PETG.
