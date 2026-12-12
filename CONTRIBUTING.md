@@ -27,7 +27,9 @@ hyphens only. No spaces, underscores or capital letters.
      `{"id","label"}`. CI sets `render_part` to `id` and writes
      `builds/<model>/<model>-part-<id>.stl` beside every preset. The site
      links those files as downloads and does not put them in the variant
-     switcher. Preset names must not slugify to `part` or to `part-<id>`.
+     switcher. CI renders a 3MF beside every STL for the site; do not commit
+     those. A hand-saved slicer project named `<model>-<id>.3mf` can be
+     committed and is linked beside that part. Preset names must not slugify to `part` or to `part-<id>`.
    - `README.md` – description, parameters, print settings, safety notes.
 3. Optionally add exported files to `builds/<model-name>/`
    (`<model-name>-<preset>.stl` or `.3mf`) and photos to

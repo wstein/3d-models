@@ -19,7 +19,8 @@ customizable (OpenSCAD Customizer) and released under the
 ## 3D preview
 An interactive 3D viewer for all models and presets is published with
 GitHub Pages: <https://wstein.github.io/3d-models/>. It is built with
-[Hugo](https://gohugo.io/) from the STLs rendered by CI. STLs committed to
+[Hugo](https://gohugo.io/) from the STLs rendered by CI. CI also renders a 3MF of
+each mesh for download on that page; those are not committed. STLs committed to
 [`builds/`](builds/) are also shown in GitHub's built-in 3D viewer; after
 changing a model, copy the fresh STLs from the `stl-builds` artifact of the
 CI run into `builds/` and commit them with your pull request.
