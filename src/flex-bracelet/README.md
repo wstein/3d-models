@@ -28,8 +28,8 @@ narrows towards the top and bottom, and stretches to pass over the hand.
 | `contact_width` | Width of the wave on the top and bottom faces. |
 | `middle_width` | Width of the wave at mid height. |
 | `wave_pitch` | Length of one wave. The wave count follows from it. |
-| `fin_lean` | Slant of the waves. |
-| `wall_width` | Set it to your slicer's line width. |
+| `fin_lean` | Slant of the waves, -50 to 50 degrees, 40 by default. |
+| `wall_width` | True wall thickness. Set it to your slicer's line width. Where the wall leans or the profile is steep, the outline in a layer is wider. |
 | `first_layer_width`, `first_layer_height` | Wider wall on the bed. Keep the width at or above the first layer line width. |
 
 OpenSCAD prints sizes and a rough strain estimate to the console.
@@ -41,11 +41,11 @@ arc of the band. Print it first and flex it to check material and settings.
 ## Print notes
 - **Material:** PETG.
 - **Orientation:** Flat on the bed. No supports.
-- **Slicer:** 0.2 mm layers, 0.4 mm nozzle, 0.42 mm line width, **Arachne**
-  wall generator. The wall measures about 0.41 mm, so the classic generator may
-  leave gaps.
+- **Slicer:** 0.2 mm layers, 0.4 mm nozzle, 0.45 mm line width.
+- **Wall generator:** Use **Arachne** when the walls lean (`fin_lean` not 0, as
+  in the defaults). It follows the changing outline width.
 - **Overhang:** The `round` profile is much steeper than `sine` near the top and
-  bottom. Lower `middle_width` if the wall still droops.
+  bottom. Lower `middle_width` if the wall droops.
 
 ## License
 [CC-BY-4.0](../../LICENSE)
