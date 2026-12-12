@@ -34,10 +34,6 @@ narrows towards the top and bottom, and stretches to pass over the hand.
 
 OpenSCAD prints sizes and a rough strain estimate to the console.
 
-## Test segment
-`render_part = "coupon"` (published as `flex-bracelet-part-coupon.stl`) is an
-arc of the band. Print it first and flex it to check material and settings.
-
 ## Spiral vase mode
 The vase body looks like a solid disc on purpose: the slicer prints only its
 outline, as one continuous wall without seams.
