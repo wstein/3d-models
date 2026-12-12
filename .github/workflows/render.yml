@@ -39,6 +39,7 @@ jobs:
             shift 2
             echo "::group::$(basename "$stl" .stl)"
             ./scripts/openscad.sh "$@" -o "$stl" "$scad"
+            ./scripts/openscad.sh "$@" -o "${stl%.stl}.3mf" "$scad"
             ./scripts/openscad.sh "$@" "${img_opts[@]}" -o "$png" "$scad"
             echo "::endgroup::"
           }
@@ -51,7 +52,10 @@ jobs:
             while IFS= read -r part; do
               id=$(jq -r '.id' <<<"$part")
               echo "::group::$name part $id ($base)"
-              ./scripts/openscad.sh "$@" -D "render_part=\"$id\"" -o "$out/${base}-part-${id}.stl" "$scad"
+              local ext
+              for ext in stl 3mf; do
+                ./scripts/openscad.sh "$@" -D "render_part=\"$id\"" -o "$out/${base}-part-${id}.${ext}" "$scad"
+              done
               echo "::endgroup::"
             done < <(jq -c '.parts[]' "$parts_json")
           }
@@ -74,11 +78,13 @@ jobs:
             fi
           done
 
-      - name: Upload STL files
+      - name: Upload STL and 3MF files
         uses: actions/upload-artifact@v7
         with:
           name: stl-builds
-          path: builds/**/*.stl
+          path: |
+            builds/**/*.stl
+            builds/**/*.3mf
 
       - name: Upload preview images
         uses: actions/upload-artifact@v7
@@ -93,7 +99,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
-      - name: Download rendered STLs and previews
+      - name: Download rendered meshes and previews
         uses: actions/download-artifact@v8
         with:
           name: stl-builds
