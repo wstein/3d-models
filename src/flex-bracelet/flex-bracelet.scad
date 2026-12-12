@@ -144,14 +144,23 @@ function centerline(z) =
                            : -(a_in - b_in) - b_in * sin(t))
         p + v * n];
 
+function unit(v) = v / norm(v);
+
+// Offset of a corner that keeps both neighboring edges exactly 1 away.
+function miter(a, b) = (a + b) / (1 + a * b);
+
 // Both faces of the wall: first the outward offset, then the inward one.
 function section(z) =
     let (w = z <= first_layer_height ? first_layer_width : wall_width,
-         p = centerline(z), n = len(p),
-         normals = [for (i = [0 : n - 1])
-             let (e = p[(i + 1) % n] - p[(i + n - 1) % n]) [e[1], -e[0]] / norm(e)])
-    concat([for (i = [0 : n - 1]) [each p[i] + w / 2 * normals[i], z]],
-           [for (i = [0 : n - 1]) [each p[i] - w / 2 * normals[i], z]]);
+         p = centerline(z),
+         n = len(p),
+         edge = [for (i = [0 : n - 1])
+             let (e = unit(p[(i + 1) % n] - p[i])) [e[1], -e[0]]],
+         offsets = [for (i = [0 : n - 1])
+             let (m = miter(edge[(i + n - 1) % n], edge[i]))
+             w / 2 * m])
+    concat([for (i = [0 : n - 1]) [each p[i] + offsets[i], z]],
+           [for (i = [0 : n - 1]) [each p[i] - offsets[i], z]]);
 
 module spring_ring() {
     // The first layer has its own wall width, then a short step back.
