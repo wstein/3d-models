@@ -21,7 +21,7 @@ with a handle and a ball on top.
 | Preset | Description | Changed values |
 | --- | --- | --- |
 | Default | Large star, 140 mm across | – |
-| `Fridge` | Fridge-sized star, 50 mm across and 6 mm thick | `outermost_ring_radius = 25`, `innermost_ring_radius = 8`, `inter_ring_radial_distance = 2.5`, `ring_vertical_thickness = 6`, `handle_height = 14`, `handle_radius = 2.4` |
+| `Fridge` | Fridge-sized star, 51 mm across and 6 mm thick | `outermost_ring_radius = 25.5`, `innermost_ring_radius = 8`, `inter_ring_radial_distance = 2.5`, `ring_vertical_thickness = 6`, `handle_height = 14`, `handle_radius = 2.4` |
 
 CI exports every preset as its own STL to `builds/star-fridget/`.
 
