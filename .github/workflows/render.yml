@@ -48,9 +48,12 @@ jobs:
             local base=$1
             shift
             [ -f "$parts_json" ] || return 0
-            local part id
+            local part id label
+            local -a merge=()
             while IFS= read -r part; do
               id=$(jq -r '.id' <<<"$part")
+              label=$(jq -r '.label' <<<"$part")
+              merge+=("${label}=$out/${base}-part-${id}.3mf")
               echo "::group::$name part $id ($base)"
               local ext
               for ext in stl 3mf; do
@@ -58,6 +61,10 @@ jobs:
               done
               echo "::endgroup::"
             done < <(jq -c '.parts[]' "$parts_json")
+            # The parts make up the whole model: ship them in its 3MF.
+            if jq -e '.combine_3mf == true' "$parts_json" >/dev/null; then
+              node scripts/merge-3mf.mjs "$out/$base.3mf" "${merge[@]}"
+            fi
           }
 
           for scad in src/*/*.scad; do
