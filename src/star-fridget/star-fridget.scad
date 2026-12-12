@@ -15,7 +15,7 @@ star_tip_pointiness = 0.80;                // [0.1:0.05:0.9] Inner radius / oute
 
 /* [Rings] */
 ring_wall_width = 0.8;                     // [0.1:0.1:10] Thickness of each star wall
-ring_inner_taper_reduction = 3.5;          // [0:0.1:20] How far the top of a ring shrinks inward
+ring_inner_taper_reduction = 4.0;          // [0:0.1:20] How far the top of a ring shrinks inward
 ring_vertical_thickness = 10;              // [1:0.5:40] Total height of the rings
 innermost_ring_radius = 10;                // [1:0.5:200] Radius of the center ring
 inter_ring_radial_distance = 3;            // [0.25:0.25:100] Gap between ring centers
