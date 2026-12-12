@@ -33,6 +33,8 @@ fin_lean = 40;             // [-60:1:60] Slant of the waves from vertical, degre
 /* [Print] */
 wall_width = 0.42;         // [0.3:0.02:2]
 layer_step = 0.5;          // [0.1:0.05:1]
+first_layer_width = 0.52;  // [0.3:0.01:2] Wall on the bed, not below the first layer line width
+first_layer_height = 0.2;  // [0.1:0.04:0.4]
 turn_segments = 8;         // [4:1:24] Points per turn of the wave
 render_part = "all";       // [all, coupon]
 coupon_angle = 60;         // [20:5:180] Arc of the test segment, degrees
@@ -144,16 +146,22 @@ function centerline(z) =
 
 // Both faces of the wall: first the outward offset, then the inward one.
 function section(z) =
-    let (p = centerline(z), n = len(p),
+    let (w = z <= first_layer_height ? first_layer_width : wall_width,
+         p = centerline(z), n = len(p),
          normals = [for (i = [0 : n - 1])
              let (e = p[(i + 1) % n] - p[(i + n - 1) % n]) [e[1], -e[0]] / norm(e)])
-    concat([for (i = [0 : n - 1]) [each p[i] + wall_width / 2 * normals[i], z]],
-           [for (i = [0 : n - 1]) [each p[i] - wall_width / 2 * normals[i], z]]);
+    concat([for (i = [0 : n - 1]) [each p[i] + w / 2 * normals[i], z]],
+           [for (i = [0 : n - 1]) [each p[i] - w / 2 * normals[i], z]]);
 
 module spring_ring() {
-    layers = ceil(band_height / layer_step);
+    // The first layer has its own wall width, then a short step back.
+    top_of_step = first_layer_height + 0.01;
+    steps = ceil((band_height - top_of_step) / layer_step);
+    zs = concat([0, first_layer_height],
+                [for (l = [0 : steps]) top_of_step + l * (band_height - top_of_step) / steps]);
+    layers = len(zs) - 1;
     n = wave_count * 2 * turn_segments;
-    points = [for (l = [0 : layers]) each section(l * band_height / layers)];
+    points = [for (z = zs) each section(z)];
     // Point index: layer l, face f (0 outward, 1 inward), position i.
     function id(l, f, i) = l * 2 * n + f * n + i % n;
     faces = concat(
