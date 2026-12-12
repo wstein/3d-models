@@ -144,31 +144,35 @@ function centerline(z) =
              n = normal_at(phi),
              v = side == 0 ? a_out - b_out + b_out * sin(t)
                            : -(a_in - b_in) - b_in * sin(t))
-        [p + v * n, n]];
+        p + v * n];
 
 function unit(v) = v / norm(v);
 
 // Offset of a corner that keeps both neighboring edges exactly 1 away.
 function miter(a, b) = (a + b) / (1 + a * b);
 
-// Widening that keeps the true thickness when the waves slide with height:
-// none where the wall runs along the band, 1 / cos(fin_lean) across it.
-function lean_factor(normal, middle_normal) =
-    let (tangent = [-middle_normal[1], middle_normal[0]],
-         shift = tan(fin_lean) * (unit(normal) * tangent))
-    sqrt(1 + shift * shift);
+// A wall that moves sideways as it rises, through lean or a changing profile,
+// is cut at an angle. This widens its outline to keep the true thickness.
+// velocity is how far the centerline point moves per mm of height.
+function slant_factor(normal, velocity) =
+    let (shift = unit(normal) * velocity) sqrt(1 + shift * shift);
 
 // Both faces of the wall: first the outward offset, then the inward one.
 function section(z) =
-    let (w = z <= first_layer_height ? first_layer_width : wall_width,
-         line = centerline(z),
-         p = [for (q = line) q[0]],
+    let (lo = max(0, z - 0.01),
+         hi = min(band_height, z + 0.01),
+         below = centerline(lo),
+         above = centerline(hi),
+         p = centerline(z),
+         // The wall on the bed is never narrower than first_layer_width.
+         least = z <= first_layer_height ? first_layer_width : 0,
          n = len(p),
          edge = [for (i = [0 : n - 1])
              let (e = unit(p[(i + 1) % n] - p[i])) [e[1], -e[0]]],
          offsets = [for (i = [0 : n - 1])
              let (m = miter(edge[(i + n - 1) % n], edge[i]))
-             w / 2 * lean_factor(m, line[i][1]) * m])
+             max(least, wall_width * slant_factor(m, (above[i] - below[i]) / (hi - lo)))
+             / 2 * m])
     concat([for (i = [0 : n - 1]) [each p[i] + offsets[i], z]],
            [for (i = [0 : n - 1]) [each p[i] - offsets[i], z]]);
 
