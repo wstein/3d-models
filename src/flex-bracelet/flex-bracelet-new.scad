@@ -1,58 +1,87 @@
-// Flex Bracelet, new design: one wavy wall around a circle, twisted with height.
-// The wave is narrow at the top and bottom and widest at mid height, which
-// gives a rounded, spring-like ring instead of a plain cylinder.
+// Flex Bracelet, new design: one wavy wall around the wrist.
+// The wave is widest at mid height. The inner side is sized from the wrist, so
+// the narrowest opening is wrist + fit_ease.
 //
 // Author: Werner Stein
 // License: CC-BY-4.0
 
-/* [Size] */
-wrist_circumference = 170;
-hand_circumference = 210;
+/* [Wrist] */
+wrist_circumference = 170; // [100:1:260]
+fit_ease = 2;              // [0:0.5:20] Added to the wrist for the inner opening
+hand_circumference = 210;  // [120:1:320] Fit check only, does not change the size
+
+/* [Band] */
+band_height = 12.7;        // [4:0.1:40]
 
 /* [Wave] */
-wave_count = 73;           // [12:1:150] Full waves around the circle
-amplitude = 2;             // [0.5:0.5:15] Radial swing to each side at mid height
-min_amplitude = 0.5;       // [0.3:0.1:5] Radial swing at the top and bottom
-wall_width = 0.42;         // [0.3:0.02:2]
-t = 20;                    // [-60:1:60] Twist over the whole height, degrees
+wave_pitch = 2.6;          // [1.5:0.1:10] Target length of one wave
+swing_ratio = 0.77;        // [0.2:0.01:3] Largest swing per side / wave_pitch
+rim_swing = 0.25;          // [0.1:0.05:1] Swing at top and bottom / largest swing
+fin_lean = 40;             // [-60:1:60] Slant of the waves from vertical, degrees
 
-/* [Quality] */
+/* [Print] */
+wall_width = 0.42;         // [0.3:0.02:2]
 layer_step = 0.2;          // [0.1:0.05:1]
 turn_segments = 8;         // [4:1:24] Points per turn of the wave
 
-d = (hand_circumference - wrist_circumference) / PI;   // Height
-center_circumference = (wrist_circumference + hand_circumference) / 2;
-center_radius = center_circumference / (2 * PI);
-wave_length = center_circumference / wave_count;
-turn_width = wave_length / 4;                          // Half width of one turn
+inner_circumference = wrist_circumference + fit_ease;
+wrist_radius = inner_circumference / (2 * PI);
 
-assert(min_amplitude <= amplitude, "min_amplitude is larger than amplitude");
-assert(min_amplitude >= wall_width / 2, "min_amplitude is too small for this wall");
-assert((wave_length / 2) * (center_radius - amplitude) / center_radius > wall_width,
-       "waves would fuse; use fewer waves or a thinner wall");
+// --- Swing and waves -------------------------------------------------------
 
-echo(height = d, center_diameter = 2 * center_radius, wave_length = wave_length);
+swing_max = swing_ratio * wave_pitch;
+swing_min = rim_swing * swing_max;
+// The wall centerline at the largest swing touches the wrist curve.
+middle_offset = swing_max + wall_width / 2;
 
-// Smallest swing at z = 0 and z = d, largest at mid height.
-function swing(z) = min_amplitude + (amplitude - min_amplitude) * sin(180 * z / d);
+middle_radius = wrist_radius + middle_offset;
+middle_length = 2 * PI * middle_radius;
 
-// Point at distance s along the circle, v away from it, rotated by spin.
-function wrap(s, v, spin) =
-    let (a = s / center_radius * 180 / PI + spin)
-    (center_radius + v) * [cos(a), sin(a)];
+wave_count = round(middle_length / wave_pitch);
+wave_length = middle_length / wave_count;
+turn_width = wave_length / 4;          // Half width of one turn along the band
 
-// Rounded zigzag: an outer and an inner half-ellipse turn per wave, joined by
-// straight legs. Unlike a steep sine, its turns never get tighter than the wall.
+function swing(z) = swing_min + (swing_max - swing_min) * sin(180 * z / band_height);
+
+// --- Checks ----------------------------------------------------------------
+
+assert(hand_circumference >= wrist_circumference, "the hand is smaller than the wrist");
+assert(swing_min >= wall_width / 2, "swing at the rims is too small for this wall");
+assert(wave_length / 2 * wrist_radius / middle_radius > wall_width,
+       "waves would fuse; raise wave_pitch or use a thinner wall");
+
+// Rough guided-beam estimate of the strain while passing over the hand.
+wave_stretch = max(0, hand_circumference - inner_circumference) / wave_count;
+function strain(depth) = 3 * wall_width * (wave_stretch / 2) / (depth * depth);
+rim_strain = strain(2 * swing_min);
+mid_strain = strain(2 * swing_max);
+
+echo(inner_circumference = inner_circumference,
+     inner_diameter = 2 * wrist_radius,
+     outer_diameter = 2 * (middle_radius + swing_max),
+     wave_count = wave_count,
+     strain_percent_mid_and_rim = [100 * mid_strain, 100 * rim_strain]);
+if (rim_strain > 0.04)
+    echo("WARNING: the rims may not stretch over the hand. Raise rim_swing.");
+
+// --- Geometry --------------------------------------------------------------
+
+// Rounded zigzag at height z: an outer and an inner half-ellipse turn per wave,
+// joined by straight legs.
 function centerline(z) =
-    let (A = swing(z),
+    let (a_in = swing(z),
+         a_out = swing(z),
          h = turn_width,
-         b = min(h, A),
-         spin = t * z / d)
+         b_in = min(h, a_in),
+         b_out = min(h, a_out),
+         slide = z * tan(fin_lean))
     [for (k = [0 : wave_count - 1], side = [0, 1], i = [0 : turn_segments - 1])
-        let (q = i * 180 / turn_segments,
-             s = k * wave_length + (2 * side + 1) * h - h * cos(q),
-             v = (side == 0 ? 1 : -1) * (A - b + b * sin(q)))
-        wrap(s, v, spin)];
+        let (t = i * 180 / turn_segments,
+             s = slide + k * wave_length + (2 * side + 1) * h - h * cos(t),
+             a = s / middle_radius * 180 / PI,
+             v = side == 0 ? a_out - b_out + b_out * sin(t)
+                           : -(a_in - b_in) - b_in * sin(t))
+        (middle_radius + v) * [cos(a), sin(a)]];
 
 // Both faces of the wall: first the outward offset, then the inward one.
 function section(z) =
@@ -63,9 +92,9 @@ function section(z) =
            [for (i = [0 : n - 1]) [each p[i] - wall_width / 2 * normals[i], z]]);
 
 module spring_ring() {
-    layers = ceil(d / layer_step);
+    layers = ceil(band_height / layer_step);
     n = wave_count * 2 * turn_segments;
-    points = [for (l = [0 : layers]) each section(l * d / layers)];
+    points = [for (l = [0 : layers]) each section(l * band_height / layers)];
     // Point index: layer l, face f (0 outward, 1 inward), position i.
     function id(l, f, i) = l * 2 * n + f * n + i % n;
     faces = concat(
