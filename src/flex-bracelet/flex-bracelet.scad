@@ -28,7 +28,7 @@ middle_width = 12;          // [2:0.5:25] At mid height, not less than contact_w
 
 /* [Wave] */
 wave_pitch = 2.6;          // [1.5:0.1:10] Target length of one wave
-fin_lean = 40;             // [-60:1:60] Slant of the waves from vertical, degrees
+fin_lean = 40;             // [-50:1:50] Slant of the waves from vertical, degrees
 
 /* [Print] */
 wall_width = 0.42;         // [0.3:0.01:2] True wall thickness, also when leaning
@@ -103,6 +103,9 @@ assert(len([for (p = [inner_profile, outer_profile])
 assert(hand_circumference >= wrist_circumference, "the hand is smaller than the wrist");
 assert(contact_width >= 2 * wall_width, "contact_width is too small for this wall");
 assert(middle_width >= contact_width, "middle_width is smaller than contact_width");
+assert(abs(fin_lean) <= 50, "fin_lean must be between -50 and 50");
+if (fin_lean != 0)
+    echo("Leaning walls: slice with the Arachne wall generator.");
 // A leaning wall is cut at an angle, so its outline in one layer is wider.
 lean_width = wall_width / cos(fin_lean);
 // Waves are closest on the inner side, where the curve is tightest.
