@@ -17,8 +17,8 @@ hand_circumference = 210;  // [120:1:320] Fit check only, does not change the si
 /* [Shape] */
 shape = "oval";    // [circle, oval]
 oval_ratio = 1.2;          // [1:0.05:2] Width / depth of an oval
-inner_profile = "sine";     // [sine, round, flat]
-outer_profile = "sine";     // [sine, round, flat]
+inner_profile = "round";    // [sine, round, flat]
+outer_profile = "round";    // [sine, round, flat]
 band_height = 12.7;        // [4:0.1:40]
 
 /* [Width] */
@@ -31,7 +31,7 @@ wave_pitch = 2.6;          // [1.5:0.1:10] Target length of one wave
 fin_lean = 40;             // [-50:1:50] Slant of the waves from vertical, degrees
 
 /* [Print] */
-wall_width = 0.42;         // [0.3:0.01:2] True wall thickness, also when leaning
+wall_width = 0.45;         // [0.3:0.01:2] True wall thickness, also when leaning
 layer_step = 0.5;          // [0.1:0.05:1]
 first_layer_width = 0.52;  // [0.3:0.01:2] Wall on the bed, not below the first layer line width
 first_layer_height = 0.2;  // [0.1:0.04:0.4]
