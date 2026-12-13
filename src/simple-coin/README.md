@@ -12,6 +12,7 @@ carry a recessed letter for heads and tails, filled with a second color.
 | File | Purpose |
 | --- | --- |
 | [`simple-coin.scad`](simple-coin.scad) | Parametric OpenSCAD model |
+| [`simple-coin.parts.json`](simple-coin.parts.json) | Color parts CI exports |
 
 Assembled, the coin is 25.7 mm across and 2.0 mm thick.
 
@@ -21,7 +22,7 @@ All values are in mm.
 | Parameter | Effect / tip |
 | --- | --- |
 | `part` | Cup, lid, or both side by side. |
-| `body` | For two colors, export `coin` and `inlay` of the same part. |
+| `render_part` | Which color to export. Leave it on `all` for the whole model. |
 | `coin_diameter`, `cup_height`, `lid_thickness` | Coin size. |
 | `floor_thickness` | Cup floor. Keep it above `engrave_depth`. |
 | `line_width`, `walls` | Cup wall thickness. Match the slicer's line width. |
@@ -36,8 +37,10 @@ For a 0.4 mm nozzle and 0.2 mm layers.
 - **Settings:** The cavity is part of the model, so a standard profile works.
   Use 2 walls or more.
 - **Orientation:** Both with the face on the bed. No supports.
-- **Colors:** Load the `coin` and `inlay` meshes of a part as one object and
-  assign a filament to each. For one color, leave out the `inlay` mesh.
+- **Colors:** Open `simple-coin.3mf` from the site and assign a filament to
+  each of the two parts, `Coin` and `Inlay`. For one color, delete `Inlay`.
+  Bambu Studio says the file is not from Bambu Lab and loads geometry and
+  color only; that is expected.
 
 ## Usage
 ```bash

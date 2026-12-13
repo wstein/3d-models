@@ -6,12 +6,12 @@
 //
 // Slicer, 0.4 nozzle, 0.2 layers:
 //   The cavity is modeled, so a standard profile works for both parts.
-// For two colors, export body = "coin" and body = "inlay" of the same part
+// For two colors, export render_part = "coin" and "inlay" of the same part
 // and load both as one object.
 
 /* [Export] */
 part = "both";  // [both, cup, lid]
-body = "all";   // [all, coin, inlay]
+render_part = "all";  // [all, coin, inlay]
 
 /* [Coin] */
 coin_diameter = 25.7;
@@ -75,13 +75,13 @@ module symbol(label) {
 }
 
 module minted(label) {
-    if (body != "inlay")
+    if (render_part != "inlay")
         color(coin_color) render(convexity = 8)
             difference() {
                 children();
                 symbol(label);
             }
-    if (body != "coin")
+    if (render_part != "coin")
         color(inlay_color) render(convexity = 8)
             intersection() {
                 children();
