@@ -27,8 +27,9 @@ changing a model, copy the fresh STLs from the `stl-builds` artifact of the
 CI run into `builds/` and commit them with your pull request.
 
 Each model on that page also links to the
-[OpenSCAD Playground](https://github.com/openscad/openscad-playground), a
+[OpenSCAD Playground](https://openscad.ochafik.com/), a
 third-party web app that runs the `.scad` file from `main` with its Customizer.
+The site also builds a page per model from its `README.md`.
 
 ## Structure
 - `src/` – source code (.scad), Customizer presets (.json), and optional part lists (`.parts.json`)

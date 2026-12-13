@@ -33,6 +33,8 @@ hyphens only. No spaces, underscores or capital letters.
      project named `<model>-<id>.3mf` can be committed and is linked beside
      that part. Preset names must not slugify to `part` or to `part-<id>`.
    - `README.md` – description, parameters, print settings, safety notes.
+     The site turns it into the model's page, without the `## Files` and
+     `## Usage` sections. Links to other repository files show as plain text.
 3. Optionally add exported files to `builds/<model-name>/`
    (`<model-name>-<preset>.stl` or `.3mf`) and photos to
    `docs/<model-name>/`. CI renders every preset on each pull request; you
