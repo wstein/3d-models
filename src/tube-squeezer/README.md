@@ -14,7 +14,7 @@ faceted cross section that runs around both ends.
 | [`tube-squeezer.scad`](tube-squeezer.scad) | Parametric OpenSCAD model |
 | [`tube-squeezer.parts.json`](tube-squeezer.parts.json) | Color parts CI exports |
 
-The default is 67.3 × 13.3 × 8.3 mm. The design has been test printed.
+The default is 67.4 × 13.4 × 8.4 mm. The design has been test printed.
 
 ## Parameter tips
 All values are in mm.
@@ -26,7 +26,8 @@ All values are in mm.
 | `facet_spacing`, `facet_diameter` | Width and height of the jaws. Wider jaws are stiffer. |
 | `eye_diameter`, `slot_lead_in` | Round relief at the slot ends and the funnel into it. |
 | `edge_chamfer` | Edge break around the eyes. |
-| `color_layers`, `layer_height` | Height of the bottom and top color. Match the slicer's layer height. |
+| `color_layers` | Layers in the bottom and in the top color. |
+| `layer_height` | Match the slicer. The model height is rounded to whole layers. |
 | `render_part` | Which color to export. Leave it on `all` for the whole model. |
 
 ## Print notes
