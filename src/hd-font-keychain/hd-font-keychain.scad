@@ -1,6 +1,6 @@
 // 'Customizable Multiline Tag or Keychain' by wstein 
 // is licensed under the Creative Commons - Attribution - Share Alike license. 
-// Version 4.3 (c) May 2015
+// Version 5.0 (c) December 2026
 // please refer the complete license here: http://creativecommons.org/licenses/by-sa/3.0/legalcode
 
 // Version 1.1: 
@@ -60,6 +60,30 @@
 // Version 4.2:
 // - hole_extra_margin to extend the hole and the bar
 //   Thanks to ajwest: "This is awesome! My only suggestion would be to add a parameter to choose the lug distance from the edge (like the Lug Text Distance parameter but for the other side) because I find the hole is a bit too thin on that side and I'd like to make sure it's not going to break off on my keychain."
+// Version 5.0:
+// - works again with current OpenSCAD: the removed assign() is replaced
+// - new "quality" setting: draft renders faster, fine is for the export
+// - ruler preview removed, together with the ruler_unit parameter
+// - modules, functions and variables renamed, braces restyled
+// - incompatible: parameters renamed, update saved presets and -D options
+//     font_with_style -> font_and_style
+//     font_narrow_widen -> text_width_percent
+//     font_weight -> text_boldness
+//     font_outline_width -> outline_width
+//     font_outline_style -> outline_style
+//     lug_text_distance -> lug_text_gap
+//     lug_length -> lug_hole_length
+//     lug_width -> lug_hole_width
+//     hole_extra_margin -> lug_extra_margin
+//     bar_shift -> bar_offset
+//     glyph_coalesce -> letter_join
+//     glyph_coalesce_strategy -> letter_join_mode
+//     bar_thickness -> bar_height
+//     outline_thickness -> outline_height
+//     text_thickness -> text_height
+//     border_thickness -> border_height
+//     which_extruder -> export_extruder
+//     minimal_color_layer_thickness -> min_color_layer_height
 
 
 /*[Text]*/
