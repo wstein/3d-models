@@ -5,4 +5,7 @@ disableKinds = ["taxonomy", "term", "RSS", "sitemap", "robotsTXT", "404"]
 
 [params]
   repo = "https://github.com/wstein/3d-models"
+  raw = "https://raw.githubusercontent.com/wstein/3d-models/main"
+  # OpenSCAD in the browser: ?embed=1 shows the viewer and customizer, no editor.
+  playground = "https://ochafik.com/openscad2/?embed=1"
   description = "Parametric OpenSCAD models for 3D printing, with interactive 3D previews."
