@@ -288,8 +288,7 @@ function get_heights()=[
 ];
 
 module make_keychain()
-extrude_layers(heights=get_heights(), extruders=get_extruders(), colors=get_colors())
-{
+extrude_layers(heights=get_heights(), extruders=get_extruders(), colors=get_colors()) {
     // 1. outer margin (height: 3, color: khaki)
     plate(inner_margin_width+outer_margin_width+border_width);
 
@@ -304,8 +303,7 @@ extrude_layers(heights=get_heights(), extruders=get_extruders(), colors=get_colo
 }
 
 module plate(surrounding)
-union()
-{
+union() {
     glyph_coalesce(surrounding);    
     
     bar_plate(surrounding);
@@ -315,14 +313,12 @@ union()
 
 module border()
 if(bar_style=="surround_text")
-difference()
-{
+difference() {
     plate(inner_margin_width+border_width);
     plate(inner_margin_width);
 }
 else
-difference()
-{
+difference() {
     bar_plate(inner_margin_width+border_width);
     bar_plate(inner_margin_width);
 }
@@ -331,8 +327,7 @@ module glyph_coalesce(surrounding)
 if(glyph_coalesce > 0 && glyph_coalesce_strategy != "off")
 offset(delta=-font_size/300*glyph_coalesce-.01)
 offset(delta=font_size/300*glyph_coalesce,chamfer=true)
-union()
-{
+union() {
     if(glyph_coalesce_strategy=="bar and glyphs")
     bar_plate(surrounding);
      
@@ -363,12 +358,9 @@ core_bar();
 
 module core_bar()
 hull()
-union()
-{
-    union()
-    {
-        intersection()
-        {
+union() {
+    union() {
+        intersection() {
             translate([0,-core_bar_width/2,0])
             square([1000, core_bar_width]);
 
@@ -383,8 +375,7 @@ union()
         square([.1,core_bar_width]); 
     }
     
-    if(has_lug)
-    {
+    if(has_lug) {
         if(lug_style=="pointy")
         translate([-lug_length2/2-lug_x_offset,-lug_y_offset])
         square([lug_length2/2+lug_radius+.1,2*lug_y_offset]); 
@@ -412,10 +403,8 @@ module make_delete_this_part() {
 }
 
 module check_to_create_layer(extruders, num_layers)
-difference()
-{
-    union()
-    {
+difference() {
+    union() {
         translate([-lug_length2-lug_x_offset-lug_radius-inner_margin_width-outer_margin_width-border_width,max(final_bar_width/2+final_bar_shift,font_size*.7)+font_outline_width+inner_margin_width+outer_margin_width+border_width,0])
         make_ruler(50,ruler_unit)
         write_text();
@@ -432,8 +421,7 @@ difference()
 
 
 module make_ruler(max_length, unit, font)
-%union()
-{
+%union() {
     %color("white")
     translate([0,0,-.005])
     linear_extrude(.01,convexity=20)
@@ -447,8 +435,7 @@ module make_ruler(max_length, unit, font)
     ruler_intersection(10)
     for(mark=[0:10*max_length])
     translate([mark*unit/10-0.1/2,0,0])
-    if(mark%10==0)
-    {
+    if(mark%10==0) {
         square([10/50,10/2]);
         
         translate([10/50,10*.6,0])
@@ -461,11 +448,9 @@ module make_ruler(max_length, unit, font)
 }
 
 module ruler_intersection(width)
-intersection()
-{
+intersection() {
     hull()
-    union()
-    {
+    union() {
         for(y=[-font_size,font_size])
         translate([1.2*width+final_bar_length_trim+2*inner_margin_width+2*border_width+2*outer_margin_width,y,0])
         write_text();
