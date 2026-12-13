@@ -5,8 +5,7 @@
 // License: CC-BY-4.0
 //
 // Slicer, 0.4 nozzle, 0.2 layers:
-//   cup: 2 walls, 4 bottom layers, no top layers, no infill
-//   lid: 100 % infill
+//   The cavity is modeled, so a standard profile works for both parts.
 // For two colors, export body = "coin" and body = "inlay" of the same part
 // and load both as one object.
 
@@ -18,7 +17,7 @@ body = "all";   // [all, coin, inlay]
 coin_diameter = 25.7;
 cup_height = 1.6;
 lid_thickness = 0.4;
-floor_thickness = 0.8;  // 4 bottom layers
+floor_thickness = 0.8;  // 4 layers
 line_width = 0.42;
 walls = 2;
 edge_chamfer = 0.2;
@@ -40,8 +39,10 @@ inlay_color = "black";
 
 /* [Hidden] */
 $fn = 180;
-plug_diameter = coin_diameter - 2 * walls * line_width - 2 * plug_clearance;
-plug_height = cup_height - floor_thickness - plug_depth_clearance;
+cavity_diameter = coin_diameter - 2 * walls * line_width;
+cavity_depth = cup_height - floor_thickness;
+plug_diameter = cavity_diameter - 2 * plug_clearance;
+plug_height = cavity_depth - plug_depth_clearance;
 
 // Disc with a 45 degree chamfer on the bed face
 module face_disc(height) {
@@ -51,7 +52,11 @@ module face_disc(height) {
 }
 
 module cup() {
-    face_disc(cup_height);
+    difference() {
+        face_disc(cup_height);
+        translate([0, 0, floor_thickness])
+            cylinder(h = cavity_depth + 1, d = cavity_diameter);
+    }
 }
 
 module lid() {

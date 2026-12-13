@@ -23,7 +23,8 @@ All values are in mm.
 | `part` | Cup, lid, or both side by side. |
 | `body` | For two colors, export `coin` and `inlay` of the same part. |
 | `coin_diameter`, `cup_height`, `lid_thickness` | Coin size. |
-| `floor_thickness`, `line_width`, `walls` | Match the slicer: they set the cavity the plug fits into. |
+| `floor_thickness` | Cup floor. Keep it above `engrave_depth`. |
+| `line_width`, `walls` | Cup wall thickness. Match the slicer's line width. |
 | `plug_clearance`, `plug_depth_clearance` | Zero by default. If the lid is tight, try 0.1 and 0.2. |
 | `edge_chamfer` | Edge break on both faces, against elephant foot. |
 | `heads_text`, `tails_text`, `text_size`, `text_font` | Letters on the faces. |
@@ -32,12 +33,11 @@ All values are in mm.
 ## Print notes
 For a 0.4 mm nozzle and 0.2 mm layers.
 
-- **Cup:** 2 walls, 4 bottom layers, no top layers, no infill.
-- **Lid:** 100 % infill.
+- **Settings:** The cavity is part of the model, so a standard profile works.
+  Use 2 walls or more.
 - **Orientation:** Both with the face on the bed. No supports.
 - **Colors:** Load the `coin` and `inlay` meshes of a part as one object and
-  assign a filament to each. Keep the inlay: with an empty recess the slicer
-  adds solid layers above it, inside the cup, and the lid may not close.
+  assign a filament to each. For one color, leave out the `inlay` mesh.
 
 ## Usage
 ```bash
