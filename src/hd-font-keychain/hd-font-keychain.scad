@@ -101,8 +101,8 @@ font_name="Lobster"; //[Abril Fatface,Aclonica,Acme,Advent Pro,Akronim,Aladin,Al
 font_size=12; //[5,5.5,6,6.5,7,7.5,8,8.5,9,9.5,10,10.5,11,11.5,12,13,14,15,16,17,18,19,20,22,24,26,28,30,32,34,36,38,40,42,44,46,48,51,54,57,60,63,66,69,72,76,80,84,88,92,96]
 
 /*[3. Style]*/
-// Follow the outline of the text, or use a plain bar.
-bar_style="surround_text"; //[bar_only:Simple Bar,surround_text:Surround Text]
+// Classic uses the settings under Advanced; the others change one of them.
+style="classic"; //[classic:Classic,no_border:No border,simple_bar:Simple bar]
 
 /*[4. Hole]*/
 // Length of the hole in mm. 0 removes the hole.
@@ -119,6 +119,7 @@ quality="fine"; //[draft:Draft (fast),fine:Fine (export)]
 /*[Advanced]*/
 character_spacing=1.0; // [0.5:0.05:5.0]
 line_spacing=1.4; //[0.5:0.05:5.0]
+bar_style="surround_text"; //[bar_only:Simple Bar,surround_text:Surround Text]
 //for multiline tag
 lug_style="plate"; //[pointy:Pointy (multiline),plate:Plate]
 // Direction of the text flow.
@@ -164,6 +165,9 @@ min_color_layer_height = 0.6; //[0:.1:5]
 
 function vertical_angle()=writing_direction=="btt"||writing_direction=="ttb"?90:0;
 function monochrome_extruder()="monochrome_";
+
+chosen_bar_style = style=="simple_bar" ? "bar_only" : bar_style;
+chosen_border_width = style=="no_border" ? 0 : border_width;
 
 is_draft = quality=="draft";
 $fn = is_draft ? 16 : 50;
@@ -260,16 +264,16 @@ text_lines=(
     [str(font_choices[font_choice_index][1], " (", font_choices[font_choice_index][2], ")")]
 )))));
     
-effective_bar_width=bar_width > 0 ? max(bar_width,hole_width+2*outer_margin_width+2*inner_margin_width+2*border_width+font_size*line_spacing*(len(text_lines)-1)) : 0;
+effective_bar_width=bar_width > 0 ? max(bar_width,hole_width+2*outer_margin_width+2*inner_margin_width+2*chosen_border_width+font_size*line_spacing*(len(text_lines)-1)) : 0;
 
 echo(font_string=font_string);
 text_width_scale=1+text_width_percent/100;
-bar_core_width=max(0.01,effective_bar_width-2*lug_radius-2*inner_margin_width-2*outer_margin_width-2*border_width);
+bar_core_width=max(0.01,effective_bar_width-2*lug_radius-2*inner_margin_width-2*outer_margin_width-2*chosen_border_width);
 
 max_thickness=max(bar_height,outline_height,text_height);
 
 scaled_bar_shift=bar_offset*font_size/60;
-scaled_bar_length_trim=bar_length_trim*font_size/60-(bar_style=="surround_text"?lug_extra_margin:0);
+scaled_bar_length_trim=bar_length_trim*font_size/60-(chosen_bar_style=="surround_text"?lug_extra_margin:0);
 
 // start building keychain 
 rotate([0,0,vertical_angle()?-90:0])
@@ -294,7 +298,7 @@ function layer_heights()=[
 module keychain()
 colored_layers(heights=layer_heights(), extruders=layer_extruders(), colors=layer_colors()) {
     // 1. outer margin (height: 3, color: khaki)
-    base_plate(inner_margin_width+outer_margin_width+border_width);
+    base_plate(inner_margin_width+outer_margin_width+chosen_border_width);
 
     // 2. border (height: 4.2, color: black)
     border_ring();
@@ -312,18 +316,18 @@ union() {
     
     bar_shape(surrounding);
     
-    outlined_text((bar_style=="surround_text"?surrounding:0)+outline_width);
+    outlined_text((chosen_bar_style=="surround_text"?surrounding:0)+outline_width);
 }
 
 module border_ring()
-if(bar_style=="surround_text")
+if(chosen_bar_style=="surround_text")
 difference() {
-    base_plate(inner_margin_width+border_width);
+    base_plate(inner_margin_width+chosen_border_width);
     base_plate(inner_margin_width);
 }
 else
 difference() {
-    bar_shape(inner_margin_width+border_width);
+    bar_shape(inner_margin_width+chosen_border_width);
     bar_shape(inner_margin_width);
 }
     
