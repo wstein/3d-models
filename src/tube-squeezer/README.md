@@ -21,7 +21,7 @@ faceted cross section that runs around both ends.
 | Default | Straight jaws, the same gap over the whole length | – |
 | `Camber` | Jaws closer in the middle, against bowing under load | `jaw_camber = 0.3` |
 
-The default is 65.3 × 11.3 × 8.3 mm and has been test printed.
+The default is 67.3 × 13.3 × 8.3 mm. The design has been test printed.
 
 ## Parameter tips
 All values are in mm.
