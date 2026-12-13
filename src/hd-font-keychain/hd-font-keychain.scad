@@ -61,6 +61,9 @@
 // - hole_extra_margin to extend the hole and the bar
 //   Thanks to ajwest: "This is awesome! My only suggestion would be to add a parameter to choose the lug distance from the edge (like the Lug Text Distance parameter but for the other side) because I find the hole is a bit too thin on that side and I'd like to make sure it's not going to break off on my keychain."
 // Version 5.0:
+// - Customizer in numbered steps: text, font, style, hole, export;
+//   everything else is on the "Advanced" tab
+// - new "style" and "hole" choices
 // - works again with current OpenSCAD: the removed assign() is replaced
 // - new "quality" setting: draft renders faster, fine is for the export
 // - ruler preview removed, together with the ruler_unit parameter
