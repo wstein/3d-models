@@ -31,7 +31,7 @@ heads_text = "2";  // on the cup
 tails_text = "2";  // on the lid
 text_size = 13;
 text_font = "Liberation Sans:style=Bold";
-engrave_depth = 0.3;  // 0 = blank faces
+engrave_depth = 0.4;  // 0 = blank faces
 dot_count = 24;       // 0 = no dots
 dot_diameter = 1.2;
 dot_radius = 11.4;    // from the center to each dot
