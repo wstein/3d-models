@@ -69,9 +69,6 @@ line3="";
 line4="";
 line5="";
 
-// Ruler is only shown in Customizer.
-ruler_unit=10; //[10:cm, 25.4:inch]
-
 /*[Style]*/
 character_spacing=1.0; // [0.5:0.05:5.0]
 line_spacing=1.4; //[0.5:0.05:5.0]
@@ -402,13 +399,9 @@ module unused_extruder_notice() {
     text(notice[n], size=font_size, halign="center");
 }
 
-module with_ruler_and_lug_hole(extruders, num_layers)
+module with_lug_hole_cut(extruders, num_layers)
 difference() {
     union() {
-        translate([-hole_length-lug_half_span_x-lug_radius-inner_margin_width-outer_margin_width-border_width,max(effective_bar_width/2+scaled_bar_shift,font_size*.7)+font_outline_width+inner_margin_width+outer_margin_width+border_width,0])
-        ruler(50,ruler_unit)
-        text_block();
-
         children();
     }
     
@@ -419,48 +412,6 @@ difference() {
     lug_hole();
 }
 
-
-module ruler(max_length, unit, font)
-%union() {
-    %color("white")
-    translate([0,0,-.005])
-    linear_extrude(.01,convexity=20)
-    ruler_clip(10)
-    translate([-10/3,0,0])
-    square([max_length*unit+10*.85,10]);   
-    
-    %color("black")
-    translate([0,0,-.015])
-    linear_extrude(.03,convexity=20)
-    ruler_clip(10)
-    for(mark=[0:10*max_length])
-    translate([mark*unit/10-0.1/2,0,0])
-    if(mark%10==0) {
-        square([10/50,10/2]);
-        
-        translate([10/50,10*.6,0])
-        text(str(mark/10),size=10/3,halign="center");
-    }
-    else if(mark%5==0)
-    square([10/50,10/3]);
-    else
-    square([10/50,10/5]);
-}
-
-module ruler_clip(width)
-intersection() {
-    hull()
-    union() {
-        for(y=[-font_size,font_size])
-        translate([1.2*width+scaled_bar_length_trim+2*inner_margin_width+2*border_width+2*outer_margin_width,y,0])
-        text_block();
-        
-        translate([-.5*width,0,0])
-        square(width+5);
-    }
-
-    children();   
-}
 
 // adjust layer for multi extrusion
 // create entry [start_height, end_height]
@@ -475,7 +426,7 @@ module colored_layers(heights,extruders,colors) {
     layers=layer_z_ranges(heights);
     num_layers=min(len(layers),len(extruders),len(colors),$children);
 
-    with_ruler_and_lug_hole(extruders, num_layers)
+    with_lug_hole_cut(extruders, num_layers)
     for(i=[0:num_layers-1]) {
         h0=layers[i][0];
         h1=layers[i][1];
