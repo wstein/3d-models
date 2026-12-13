@@ -40,6 +40,8 @@ For a 0.4 mm nozzle and 0.2 mm layers.
 - **Settings:** The cavity is part of the model, so a standard profile works.
   Use 2 walls or more.
 - **Orientation:** Both with the face on the bed. No supports.
+- **Color depth:** In Bambu Studio set *Bottom paint penetration layers* to 2
+  (the default is 3). That matches the 0.4 mm recess at 0.2 mm layers.
 - **Colors:** Open `simple-coin.3mf` from the site and assign a filament to
   each of the three parts, `Coin`, `Inlay` and `Ring`. For fewer colors, give
   parts the same filament. Three colors share the first two layers, so they
