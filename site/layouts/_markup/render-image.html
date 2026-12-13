@@ -1,0 +1,6 @@
+{{- /* Photos live in docs/; prepare-site.sh copies them into the site. */ -}}
+{{- $src := .Destination -}}
+{{- if hasPrefix $src "../../docs/" -}}
+  {{- $src = relURL (strings.TrimPrefix "../../" $src) -}}
+{{- end -}}
+<img src="{{ $src }}" alt="{{ .PlainText }}">

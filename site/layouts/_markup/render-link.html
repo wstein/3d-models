@@ -1,0 +1,15 @@
+{{- /* README links are relative to the repository. Keep what works on the site;
+       anything else becomes plain text. */ -}}
+{{- $to := .Destination -}}
+{{- $href := "" -}}
+{{- if or (hasPrefix $to "https://") (hasPrefix $to "http://") (hasPrefix $to "#") -}}
+  {{- $href = $to -}}
+{{- else if eq $to "../../LICENSE" -}}
+  {{- $href = site.Params.license -}}
+{{- else if eq $to (printf "%s.scad" .Page.Params.name) -}}
+  {{- $href = printf "%s/edit/main/%s/%s" site.Params.repo .Page.Params.dir $to -}}
+{{- else if and (hasPrefix $to "../../builds/") (not (hasSuffix $to "/")) -}}
+  {{- $file := printf "stl/%s" (strings.TrimPrefix "../../builds/" $to) -}}
+  {{- if fileExists (printf "static/%s" $file) -}}{{- $href = relURL $file -}}{{- end -}}
+{{- end -}}
+{{- with $href -}}<a href="{{ . }}">{{ $.Text }}</a>{{- else -}}{{ .Text }}{{- end -}}

@@ -56,7 +56,8 @@
   {{ end }}
   {{ end }}
   <p>{{ partial "playground-link.html" (dict "path" $m.path "name" $m.name) }}</p>
-  <p><a href="{{ $.Site.Params.repo }}/tree/main/{{ $m.path }}">Source, parameters and print notes</a></p>
+  {{ if $m.page }}<p><a href="{{ printf "%s/" $m.name | relURL }}">Print notes and parameters</a></p>{{ end }}
+  <p><a href="{{ $.Site.Params.repo }}/tree/main/{{ $m.path }}">Source on GitHub</a></p>
 </section>
 {{ end }}
 </main>

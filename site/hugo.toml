@@ -1,10 +1,11 @@
 baseURL = "https://wstein.github.io/3d-models/"
 title = "3D Models"
 locale = "en"
-disableKinds = ["taxonomy", "term", "RSS", "sitemap", "robotsTXT", "404"]
+disableKinds = ["section", "taxonomy", "term", "RSS", "sitemap", "robotsTXT", "404"]
 
 [params]
   repo = "https://github.com/wstein/3d-models"
+  license = "https://creativecommons.org/licenses/by/4.0/"
   raw = "https://raw.githubusercontent.com/wstein/3d-models/main"
   # OpenSCAD in the browser. The link itself hides the editor and opens the customizer.
   playground = "https://openscad.ochafik.com/?embed=0"

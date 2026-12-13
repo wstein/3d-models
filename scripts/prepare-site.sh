@@ -1,15 +1,17 @@
 #!/usr/bin/env bash
-# Collects models, STLs, 3MFs and preview images into the Hugo site (site/).
+# Collects models, STLs, 3MFs, preview images and READMEs into the Hugo site (site/).
 # Reads: src/*/*.scad (+ .json presets, optional .parts.json),
 #        builds/<model>/*.stl and *.3mf, previews/<model>/*.png
 #        A hand-saved slicer project builds/<model>/<model>-<part id>.3mf is
 #        linked beside that part.
-# Writes: site/data/models.json, site/static/stl/, site/static/previews/ (generated, git-ignored)
+# Writes: site/data/models.json, site/content/models/ (one page per README),
+#         site/static/stl/, site/static/previews/, site/static/docs/
+#         (all generated, git-ignored)
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
-rm -rf site/static/stl site/static/previews
-mkdir -p site/data site/static/stl site/static/previews
+rm -rf site/static/stl site/static/previews site/static/docs site/content/models
+mkdir -p site/data site/static/stl site/static/previews site/content/models
 
 slugify() { echo "$1" | tr '[:upper:]' '[:lower:]' | tr -cs 'a-z0-9' '-' | sed 's/^-//;s/-$//'; }
 
@@ -45,6 +47,22 @@ for scad in src/*/*.scad; do
     ' "$readme")
   fi
 
+
+  # The model's page is its README, without the repository-only sections.
+  page=false
+  if [ -f "$readme" ]; then
+    page=true
+    [ -d "docs/$name" ] && mkdir -p site/static/docs && cp -r "docs/$name" site/static/docs/
+    {
+      jq -n --arg t "$(sed -n '1s/^# //p' "$readme")" --arg n "$name" --arg d "src/$(basename "$(dirname "$scad")")" \
+        '{title:$t, url:"\($n)/", name:$n, dir:$d}'
+      echo
+      awk 'NR==1 && /^# / {next}
+           /^```/ {fence=!fence}
+           !fence && /^## / {skip = ($0=="## Files" || $0=="## Usage")}
+           !skip' "$readme"
+    } > "site/content/models/$name.md"
+  fi
   variants=$(jq -n '[{label:"Default", slug:""}]')
   if [ -f "$json" ]; then
     while IFS= read -r preset; do
@@ -87,8 +105,8 @@ for scad in src/*/*.scad; do
       '. + [{label:$v.label, stl:$stl, mf:$mf, png:$png, parts:$parts}]' <<<"$out")
   done < <(jq -c '.[]' <<<"$variants")
 
-  models=$(jq --arg n "$name" --arg d "$desc" --arg note "$note" --arg r "src/$(basename "$(dirname "$scad")")" --argjson v "$out" \
-    '. + [{name:$n, description:$d, note:$note, path:$r, variants:$v}]' <<<"$models")
+  models=$(jq --arg n "$name" --arg d "$desc" --arg note "$note" --arg r "src/$(basename "$(dirname "$scad")")" --argjson v "$out" --argjson page "$page" \
+    '. + [{name:$n, description:$d, note:$note, path:$r, page:$page, variants:$v}]' <<<"$models")
 done
 echo "$models" > site/data/models.json
 echo "Wrote site/data/models.json:" >&2

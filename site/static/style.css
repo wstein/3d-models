@@ -16,3 +16,8 @@ a { color: var(--accent); }
 .parts { font-size:.9rem; margin:.15rem 0 .6rem; }
 .parts span { display:inline-block; margin-right:1rem; }
 .parts a { margin-right:.4rem; }
+.readme img { max-width:100%; height:auto; border-radius:.5rem; }
+.readme table { display:block; overflow-x:auto; border-collapse:collapse; }
+.readme th, .readme td { border:1px solid var(--border); padding:.3rem .6rem; text-align:left; vertical-align:top; }
+.readme pre { overflow-x:auto; }
+.readme blockquote { margin-left:0; border-left:4px solid var(--accent); padding-left:.75rem; }

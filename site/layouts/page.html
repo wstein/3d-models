@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="{{ .Site.Language.Locale }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ .Title }} · {{ .Site.Title }}</title>
+  <link rel="stylesheet" href="{{ "style.css" | relURL }}">
+</head>
+<body>
+<header>
+  <p><a href="{{ "" | relURL }}">← All models</a></p>
+  <h1>{{ .Title }}</h1>
+</header>
+<main>
+<article class="model readme">
+{{ .Content }}
+  <p>{{ partial "playground-link.html" (dict "path" .Params.dir "name" .Params.name) }}</p>
+</article>
+</main>
+</body>
+</html>

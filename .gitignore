@@ -31,6 +31,8 @@ src/**/*.off
 site/data/models.json
 site/static/stl/
 site/static/previews/
+site/static/docs/
+site/content/models/
 site/public/
 site/resources/
 .hugo_build.lock
