@@ -5,17 +5,20 @@
 // License: CC-BY-4.0
 //
 // Slicer, 0.4 nozzle, 0.2 layers:
-//   cup: 2 walls, 3 bottom layers, no top layers, no infill
+//   cup: 2 walls, 4 bottom layers, no top layers, no infill
 //   lid: 100 % infill
+// For two colors, export body = "coin" and body = "inlay" of the same part
+// and load both as one object.
 
 /* [Export] */
 part = "both";  // [both, cup, lid]
+body = "all";   // [all, coin, inlay]
 
 /* [Coin] */
 coin_diameter = 25.7;
 cup_height = 1.6;
 lid_thickness = 0.4;
-floor_thickness = 0.6;  // 3 bottom layers
+floor_thickness = 0.8;  // 4 bottom layers
 line_width = 0.42;
 walls = 2;
 edge_chamfer = 0.2;
@@ -23,6 +26,17 @@ edge_chamfer = 0.2;
 /* [Fit] */
 plug_clearance = 0;        // per side
 plug_depth_clearance = 0;
+
+/* [Faces] */
+heads_text = "H";  // on the cup
+tails_text = "T";  // on the lid
+text_size = 12;
+text_font = "Liberation Sans:style=Bold";
+engrave_depth = 0.4;  // 0 = blank faces
+
+/* [Colors] */
+coin_color = "gold";
+inlay_color = "black";
 
 /* [Hidden] */
 $fn = 180;
@@ -46,8 +60,32 @@ module lid() {
         cylinder(h = plug_height, d = plug_diameter);
 }
 
+// Mirrored, so it reads correctly on the bed face
+module symbol(label) {
+    if (engrave_depth > 0)
+        linear_extrude(engrave_depth)
+            mirror([1, 0, 0])
+                text(label, size = text_size, font = text_font,
+                     halign = "center", valign = "center");
+}
+
+module minted(label) {
+    if (body != "inlay")
+        color(coin_color) render(convexity = 8)
+            difference() {
+                children();
+                symbol(label);
+            }
+    if (body != "coin")
+        color(inlay_color) render(convexity = 8)
+            intersection() {
+                children();
+                symbol(label);
+            }
+}
+
 if (part != "lid")
-    cup();
+    minted(heads_text) cup();
 if (part != "cup")
     translate([part == "both" ? coin_diameter + 5 : 0, 0, 0])
-        lid();
+        minted(tails_text) lid();
