@@ -32,6 +32,9 @@ tails_text = "T";  // on the lid
 text_size = 12;
 text_font = "Liberation Sans:style=Bold";
 engrave_depth = 0.3;  // 0 = blank faces
+dot_count = 24;       // 0 = no dots
+dot_diameter = 1.2;
+dot_radius = 11.6;    // from the center to each dot
 
 /* [Colors] */
 coin_color = "silver";
@@ -66,12 +69,27 @@ module lid() {
 }
 
 // Mirrored, so it reads correctly on the bed face
+module letter(label) {
+    mirror([1, 0, 0])
+        text(label, size = text_size, font = text_font,
+             halign = "center", valign = "center");
+}
+
+module dots() {
+    if (dot_count > 0)
+        for (i = [0 : dot_count - 1])
+            rotate(i * 360 / dot_count)
+                translate([dot_radius, 0])
+                    circle(d = dot_diameter);
+}
+
+// Everything recessed in the inlay color
 module symbol(label) {
     if (engrave_depth > 0)
-        linear_extrude(engrave_depth)
-            mirror([1, 0, 0])
-                text(label, size = text_size, font = text_font,
-                     halign = "center", valign = "center");
+        linear_extrude(engrave_depth) {
+            letter(label);
+            dots();
+        }
 }
 
 module minted(label) {
