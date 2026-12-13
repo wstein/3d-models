@@ -321,9 +321,8 @@ difference()
     
 module glyph_coalesce(surrounding)
 if(glyph_coalesce > 0 && glyph_coalesce_strategy != "off")
-assign(delta=font_size/300*glyph_coalesce)
-offset(delta=-delta-.01)
-offset(delta=delta,chamfer=true)
+offset(delta=-font_size/300*glyph_coalesce-.01)
+offset(delta=font_size/300*glyph_coalesce,chamfer=true)
 union()
 {
     if(glyph_coalesce_strategy=="bar and glyphs")
@@ -395,13 +394,14 @@ for(y=[-lug_y_offset,lug_y_offset])
 translate([x,y])
 circle(r=lug_radius,$fn=30);
 
-module make_delete_this_part()
-assign(text_to_write=["This extruder is not used!", "Please delete this part", "after creating!"])
-translate([0,0,-1])
-linear_extrude(0.6, convexity=10)
-for(n=[0:len(text_to_write)-1])
-translate([0,-font_size*1.5*n,0])
-text(text_to_write[n], size=font_size, halign="center");
+module make_delete_this_part() {
+    notice=["This extruder is not used!", "Please delete this part", "after creating!"];
+    translate([0,0,-1])
+    linear_extrude(0.6, convexity=10)
+    for(n=[0:len(notice)-1])
+    translate([0,-font_size*1.5*n,0])
+    text(notice[n], size=font_size, halign="center");
+}
 
 module check_to_create_layer(extruders, num_layers)
 difference()
@@ -477,43 +477,44 @@ function color_layers(heights)=[
 ]; 
 
 function is_part(extruder)=search([which_extruder], [extruder, monochrome_part()])[0]!=[];
-function used_layers(extruders, num_layers)=[for(n=[0:num_layers-1]) extruders[n] ];
 
-module extrude_layers(heights,extruders,colors)
-assign(layers=color_layers(heights))
-assign(num_layers=min(len(layers),len(extruders),len(colors),$children))
-check_to_create_layer(extruders, num_layers)
-for(i=[0:num_layers-1])
-assign(h0=layers[i][0],h1=layers[i][1])
-assign(thickness=h1-h0)
-if(thickness>0.001 && is_part(extruders[i]))
-difference()
-{
-    union()
-    {
-        color(colors[i])
-        translate([0,0,h0])
-        linear_extrude(height = thickness, convexity = 10)
-        children(i);    
-    
-        // difference workaround
-        translate([0,0,-10])
-        cube(1,center=true);
+module extrude_layers(heights,extruders,colors) {
+    layers=color_layers(heights);
+    num_layers=min(len(layers),len(extruders),len(colors),$children);
+
+    check_to_create_layer(extruders, num_layers)
+    for(i=[0:num_layers-1]) {
+        h0=layers[i][0];
+        h1=layers[i][1];
+
+        if(h1-h0>0.001 && is_part(extruders[i]))
+        difference() {
+            union() {
+                color(colors[i])
+                translate([0,0,h0])
+                linear_extrude(height = h1-h0, convexity = 10)
+                children(i);
+
+                // difference workaround
+                translate([0,0,-10])
+                cube(1,center=true);
+            }
+
+            for(j=[i+1:1:num_layers-1]) {
+                h2=layers[j][0];
+
+                if(h2-h1<-0.001)
+                translate([0,0,h2==h0?h2-.1:h2])
+                color(colors[i])
+                linear_extrude(height = h1-h2 + .2, convexity = 10)
+                children(j);
+            }
+
+            // difference workaround
+            translate([0,0,-10])
+            cube(2,center=true);
+        }
     }
-    
-    for(j=[i+1:1:num_layers-1])
-    assign(h2=layers[j][0])
-    {
-        if(h2-h1<-0.001)
-        translate([0,0,h2==h0?h2-.1:h2])
-        color(colors[i])
-        linear_extrude(height = h1-h2 + .2, convexity = 10)
-        children(j);
-    }
-    
-    // difference workaround
-    translate([0,0,-10])
-    cube(2,center=true);
 }
 
 // preview[view:south, tilt:top]
