@@ -1,0 +1,8 @@
+{
+    "combine_3mf": true,
+    "parts": [
+        {"id": "bottom", "label": "Bottom"},
+        {"id": "center", "label": "Center"},
+        {"id": "top", "label": "Top"}
+    ]
+}
