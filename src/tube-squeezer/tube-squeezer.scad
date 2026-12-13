@@ -151,7 +151,7 @@ assert(bottom_top <= top_bottom, "color_layers is too large");
 // The part of the body between two heights.
 module color_band(from, to, band_color) {
     if (to > from)
-        color(band_color)
+        color(band_color) render(convexity = 8)    // Else F5 shows one color
             intersection() {
                 squeezer_body();
                 translate([-500, -500, from]) cube([1000, 1000, to - from]);
