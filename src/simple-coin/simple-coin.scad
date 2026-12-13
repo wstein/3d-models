@@ -19,10 +19,14 @@ floor_thickness = 0.6;  // 3 bottom layers
 line_width = 0.42;
 walls = 2;
 
+/* [Fit] */
+plug_clearance = 0;        // per side
+plug_depth_clearance = 0;
+
 /* [Hidden] */
 $fn = 180;
-plug_diameter = coin_diameter - 2 * walls * line_width;
-plug_height = cup_height - floor_thickness;
+plug_diameter = coin_diameter - 2 * walls * line_width - 2 * plug_clearance;
+plug_height = cup_height - floor_thickness - plug_depth_clearance;
 
 module disc(height) {
     cylinder(h = height, d = coin_diameter);
