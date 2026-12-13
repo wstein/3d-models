@@ -18,6 +18,7 @@ lid_thickness = 0.4;
 floor_thickness = 0.6;  // 3 bottom layers
 line_width = 0.42;
 walls = 2;
+edge_chamfer = 0.2;
 
 /* [Fit] */
 plug_clearance = 0;        // per side
@@ -28,16 +29,19 @@ $fn = 180;
 plug_diameter = coin_diameter - 2 * walls * line_width - 2 * plug_clearance;
 plug_height = cup_height - floor_thickness - plug_depth_clearance;
 
-module disc(height) {
-    cylinder(h = height, d = coin_diameter);
+// Disc with a 45 degree chamfer on the bed face
+module face_disc(height) {
+    cylinder(h = edge_chamfer, d1 = coin_diameter - 2 * edge_chamfer, d2 = coin_diameter);
+    translate([0, 0, edge_chamfer])
+        cylinder(h = height - edge_chamfer, d = coin_diameter);
 }
 
 module cup() {
-    disc(cup_height);
+    face_disc(cup_height);
 }
 
 module lid() {
-    disc(lid_thickness);
+    face_disc(lid_thickness);
     translate([0, 0, lid_thickness])
         cylinder(h = plug_height, d = plug_diameter);
 }
