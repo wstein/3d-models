@@ -17,6 +17,7 @@ customizable (OpenSCAD Customizer) and released under the
 | <a href="https://wstein.github.io/3d-models/"><img src="docs/flex-bracelet/preview.png" alt="Preview of flex-bracelet" width="160"></a> | [`flex-bracelet`](src/flex-bracelet/) | Fidget bracelet made of one closed band of springs ([source](src/flex-bracelet/)) |
 | <a href="https://wstein.github.io/3d-models/"><img src="docs/tube-squeezer/preview.png" alt="Preview of tube-squeezer" width="160"></a> | [`tube-squeezer`](src/tube-squeezer/) | Slide-on squeezer for toothpaste and other tubes ([source](src/tube-squeezer/)) |
 | <a href="https://wstein.github.io/3d-models/"><img src="docs/simple-coin/preview.png" alt="Preview of simple-coin" width="160"></a> | [`simple-coin`](src/simple-coin/) | Two-part coin with heads and tails ([source](src/simple-coin/)) |
+| <a href="https://wstein.github.io/3d-models/"><img src="docs/hd-font-keychain/preview.png" alt="Preview of hd-font-keychain" width="160"></a> | [`hd-font-keychain`](src/hd-font-keychain/) | Multiline name tag or keychain, CC BY-SA 3.0 ([source](src/hd-font-keychain/)) |
 
 ## 3D preview
 An interactive 3D viewer for all models and presets is published with
