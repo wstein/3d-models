@@ -105,10 +105,8 @@ font_size=12; //[5,5.5,6,6.5,7,7.5,8,8.5,9,9.5,10,10.5,11,11.5,12,13,14,15,16,17
 style="classic"; //[classic:Classic,no_border:No border,simple_bar:Simple bar]
 
 /*[4. Hole]*/
-// Length of the hole in mm. 0 removes the hole.
-lug_hole_length=4.0; //[0:0.5:50]
-// Width of the hole in mm.
-lug_hole_width=6.0; //[0:0.5:50]
+// Standard uses the hole size under Advanced.
+hole="standard"; //[standard:Standard,none:No hole,small:Small,large:Large]
 
 /*[5. Export]*/
 // Keep Monochrome for one color. For more colors, export each extruder.
@@ -133,6 +131,9 @@ outline_width=0.5; //[0:0.1:10]
 outline_style="rounded"; //[chamfer,delta:delta - does not work on some fonts (such as "Finger Paint"),rounded]
 //in mm
 lug_text_gap=2; //[-10:0.2:50]
+//set to 0 to remove lug hole
+lug_hole_length=4.0; //[0:0.5:50]
+lug_hole_width=6.0; //[0:0.5:50]
 //extends the hole and the bar
 lug_extra_margin=0.4; //[0:0.2:25]
 bar_offset=0; //[-50:50]
@@ -168,6 +169,8 @@ function monochrome_extruder()="monochrome_";
 
 chosen_bar_style = style=="simple_bar" ? "bar_only" : bar_style;
 chosen_border_width = style=="no_border" ? 0 : border_width;
+chosen_hole_length = hole=="none" ? 0 : hole=="small" ? 3 : hole=="large" ? 6 : lug_hole_length;
+chosen_hole_width = hole=="small" ? 4 : hole=="large" ? 8 : lug_hole_width;
 
 is_draft = quality=="draft";
 $fn = is_draft ? 16 : 50;
@@ -191,9 +194,9 @@ function first_match(list,default=[],index=0)=(
 )));
 
 // is there really a hole?
-has_lug=(lug_hole_length > 0 && lug_hole_width > 0 && bar_width > 0);
-hole_length=has_lug?lug_hole_length:0;
-hole_width=has_lug?lug_hole_width:0;
+has_lug=(chosen_hole_length > 0 && chosen_hole_width > 0 && bar_width > 0);
+hole_length=has_lug?chosen_hole_length:0;
+hole_width=has_lug?chosen_hole_width:0;
 
 // offset work around
 chamfer_offset_fonts=["Butcherman", "Cabin Sketch", "Condiment", "Eater", "Finger Paint","Fredericka the Great", "Irish Grover", "Jim Nightshade", "Julee", "Londrina Outline", "Londrina Sketch", "MedievalSharp", "Merienda", "Merienda One", "Modern Antiqua", "Mr De Haviland", "Permanent Marker", "Rye", "Salsa", "Skranji", "Spicy Rice", "The Girl Next Door"];
