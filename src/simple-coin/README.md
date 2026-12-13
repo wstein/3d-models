@@ -27,7 +27,7 @@ All values are in mm.
 | `coin_diameter`, `cup_height`, `lid_thickness` | Coin size. |
 | `floor_thickness` | Cup floor. Keep it above `engrave_depth`. |
 | `line_width`, `walls` | Cup wall thickness. Match the slicer's line width. |
-| `plug_clearance`, `plug_depth_clearance` | Zero by default. If the lid is tight, try 0.1 and 0.2. |
+| `plug_clearance`, `plug_depth_clearance` | Gap per side and at the plug end; 0 and 0.2 by default. If the lid is tight, try 0.1 per side. |
 | `edge_chamfer` | Edge break on both faces, against elephant foot. |
 | `heads_text`, `tails_text`, `text_size`, `text_font` | Letters on the faces. |
 | `dot_count`, `dot_diameter`, `dot_radius` | Dots around each face; a count of `0` removes them. |
