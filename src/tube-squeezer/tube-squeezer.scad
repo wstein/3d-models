@@ -9,7 +9,6 @@
 /* [Jaws] */
 slot_length = 54;       // [20:1:120] Between the centers of the two eyes
 slot_gap = 0.6;         // [0.2:0.05:1.5] Gap between the jaws at the ends
-jaw_camber = 0;         // [0:0.05:0.6] Narrows the gap toward the middle by this much
 crown_diameter = 20;    // [10:1:100] Curve of the faces that press on the tube
 facet_diameter = 9.0;   // [6:0.5:20] Octagon that shapes the outside
 facet_spacing = 5.0;    // [2:0.5:12] Distance between the two octagons
@@ -29,7 +28,6 @@ render_part = "all";    // [all, bottom, center, top]
 
 /* [Hidden] */
 $fn = 100;
-stations = 80;          // Steps along the slot
 rows = 40;              // Steps over the height of the slot faces
 
 octagon_reach = facet_diameter / 2 * cos(22.5);
@@ -37,17 +35,14 @@ jaw_height = 2 * octagon_reach;
 jaw_outer = facet_spacing / 2 + octagon_reach;  // From the slot center line
 eye_radius = eye_diameter / 2;
 
-// Half width of the slot at position x along it and height y from the middle.
-function slot_half(x, y) =
-    let (gap = slot_gap - jaw_camber * (1 - pow(2 * x / slot_length, 2)))
-    gap / 2 + crown_diameter / 2 - sqrt(pow(crown_diameter / 2, 2) - y * y);
+// Half width of the slot at height y from the middle.
+function slot_half(y) =
+    slot_gap / 2 + crown_diameter / 2 - sqrt(pow(crown_diameter / 2, 2) - y * y);
 
-assert(slot_gap - jaw_camber >= 0.2, "jaw_camber closes the slot");
-assert(eye_radius > slot_half(slot_length / 2, jaw_height / 2),
+assert(eye_radius > slot_half(jaw_height / 2),
        "eye_diameter is too small to take in the slot ends");
 assert(eye_radius + edge_chamfer < jaw_outer - 1, "eye_diameter is too large");
-echo(gap_at_ends = slot_gap, gap_in_middle = slot_gap - jaw_camber,
-     size = [slot_length + 2 * jaw_outer, 2 * jaw_outer, jaw_height]);
+echo(size = [slot_length + 2 * jaw_outer, 2 * jaw_outer, jaw_height]);
 
 // Outside of the cross section: x is across the jaws, y is the height.
 module outer_section() {
@@ -71,25 +66,15 @@ module stadium() {
                     }
 }
 
-// The space between the jaws, as one loft. Its ends lie inside the eyes.
+// The space between the jaws. Its ends lie inside the eyes.
 module slot_cutter() {
     top = jaw_height / 2 + 0.01;
-    n = 2 * (rows + 1);
-    function x_at(i) = (i / stations - 0.5) * slot_length;
     function y_at(j) = (2 * j / rows - 1) * top;
-    points = [
-        for (i = [0 : stations]) each concat(
-            [for (j = [0 : rows]) [x_at(i), slot_half(x_at(i), y_at(j)), y_at(j)]],
-            [for (j = [rows : -1 : 0]) [x_at(i), -slot_half(x_at(i), y_at(j)), y_at(j)]])
-    ];
-    function id(i, k) = i * n + k % n;
-    faces = concat(
-        [for (i = [0 : stations - 1], k = [0 : n - 1])
-            [id(i, k), id(i + 1, k), id(i + 1, k + 1), id(i, k + 1)]],
-        [[for (k = [0 : n - 1]) id(0, k)]],
-        [[for (k = [n - 1 : -1 : 0]) id(stations, k)]]
-    );
-    polyhedron(points, faces, convexity = 6);
+    rotate([90, 0, 90])
+        linear_extrude(slot_length, center = true, convexity = 6)
+            polygon(concat(
+                [for (j = [0 : rows]) [slot_half(y_at(j)), y_at(j)]],
+                [for (j = [rows : -1 : 0]) [-slot_half(y_at(j)), y_at(j)]]));
 }
 
 // Outline of an eye with its funnel, grown by o: a teardrop that points along
@@ -99,7 +84,7 @@ function eye_outline(o) =
          a = eye_radius + slot_lead_in,         // Funnel tip from the eye center
          t = atan2(w, -a) - acos(eye_radius / norm([a, w])),
          r = eye_radius + o,
-         y = (slot_gap - jaw_camber) / 4,       // Ends inside the empty slot
+         y = slot_gap / 4,                      // Ends inside the empty slot
          x = (r - y * sin(t)) / cos(t),
          n = $fn)
     concat([[x, -y]],
