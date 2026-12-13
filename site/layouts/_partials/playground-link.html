@@ -1,0 +1,9 @@
+{{- /* Takes "path" (src/<model>) and "name". The playground reads its whole state,
+       including the panel layout, from the part of the link after "#". */ -}}
+{{- $file := printf "/%s.scad" .name -}}
+{{- $source := dict "path" $file "url" (printf "%s/%s%s" site.Params.raw .path $file) -}}
+{{- $layout := dict "mode" "multi" "editor" false "viewer" true "customizer" true -}}
+{{- $state := dict
+      "params" (dict "activePath" $file "sources" (slice $source) "features" slice "exportFormat3D" "3mf")
+      "view" (dict "layout" $layout) -}}
+<a href="{{ site.Params.playground }}#{{ $state | jsonify }}" target="_blank" rel="noopener">Customize in OpenSCAD Playground</a> (external site)
