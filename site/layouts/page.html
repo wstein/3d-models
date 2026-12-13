@@ -15,6 +15,7 @@
 <article class="model readme">
 {{ .Content }}
   <p>{{ partial "playground-link.html" (dict "path" .Params.dir "name" .Params.name) }}</p>
+  <p><a href="{{ .Site.Params.repo }}/edit/main/{{ .Params.dir }}/{{ .Params.name }}.scad">Edit the source on GitHub</a></p>
 </article>
 </main>
 </body>

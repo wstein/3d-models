@@ -18,8 +18,8 @@
 <header>
   <h1>{{ .Site.Title }}</h1>
   <p>{{ .Site.Params.description }}</p>
-  <p><a href="{{ .Site.Params.repo }}">Source on GitHub</a> · Licensed under
-    <a href="{{ .Site.Params.repo }}/blob/main/LICENSE">CC-BY-4.0</a></p>
+  <p>Licensed under
+    <a href="{{ .Site.Params.license }}">CC-BY-4.0</a></p>
 </header>
 <main>
 {{ range hugo.Data.models }}
@@ -57,7 +57,7 @@
   {{ end }}
   <p>{{ partial "playground-link.html" (dict "path" $m.path "name" $m.name) }}</p>
   {{ if $m.page }}<p><a href="{{ printf "%s/" $m.name | relURL }}">Print notes and parameters</a></p>{{ end }}
-  <p><a href="{{ $.Site.Params.repo }}/tree/main/{{ $m.path }}">Source on GitHub</a></p>
+  <p><a href="{{ $.Site.Params.repo }}/edit/main/{{ $m.path }}/{{ $m.name }}.scad">Edit the source on GitHub</a></p>
 </section>
 {{ end }}
 </main>
