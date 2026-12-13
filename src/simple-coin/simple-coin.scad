@@ -19,7 +19,7 @@ cup_height = 1.6;
 lid_thickness = 0.4;
 floor_thickness = 0.8;  // 4 layers
 line_width = 0.42;
-walls = 3;
+walls = 2;
 edge_chamfer = 0.3;
 
 /* [Fit] */
@@ -27,21 +27,21 @@ plug_clearance = 0.0;        // [0:0.05:1]
 plug_depth_clearance = 0.2;  // [0:0.05:1]
 
 /* [Faces] */
-heads_text = "H";  // on the cup
-tails_text = "T";  // on the lid
-text_size = 12;
+heads_text = "2";  // on the cup
+tails_text = "2";  // on the lid
+text_size = 13;
 text_font = "Liberation Sans:style=Bold";
 engrave_depth = 0.3;  // 0 = blank faces
 dot_count = 24;       // 0 = no dots
 dot_diameter = 1.2;
-dot_radius = 11.6;    // from the center to each dot
+dot_radius = 11.4;    // from the center to each dot
 ring_width = 0.84;    // 0 = no ring; then do not export render_part "ring"
 ring_radius = 9.62;   // to the middle of the ring
 
 /* [Colors] */
 coin_color = "silver";
 inlay_color = "black";
-ring_color = "red";
+ring_color = "black";
 
 /* [Hidden] */
 $fn = 180;

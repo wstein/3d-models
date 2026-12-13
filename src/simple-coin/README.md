@@ -2,7 +2,7 @@
 
 A two-part coin: a cup, closed by a lid whose plug fills the cavity. Both
 visible faces print against the bed, so they get the same finish. The faces
-carry a recessed letter for heads and tails and a circle of dots in a second color, and a
+carry a recessed character and a circle of dots in a second color, and a
 ring in a third.
 
 > Not test printed yet. The part is small: keep it away from young children.
@@ -29,7 +29,7 @@ All values are in mm.
 | `line_width`, `walls` | Cup wall thickness. Match the slicer's line width. |
 | `plug_clearance`, `plug_depth_clearance` | Gap per side and at the plug end; 0 and 0.2 by default. If the lid is tight, try 0.1 per side. |
 | `edge_chamfer` | Edge break on both faces, against elephant foot. |
-| `heads_text`, `tails_text`, `text_size`, `text_font` | Letters on the faces. |
+| `heads_text`, `tails_text`, `text_size`, `text_font` | Characters on the faces. |
 | `dot_count`, `dot_diameter`, `dot_radius` | Dots around each face; a count of `0` removes them. |
 | `ring_width`, `ring_radius` | Ring in the third color; a width of `0` removes it. |
 | `engrave_depth` | Depth of the letters, dots and ring; `0` gives blank faces. |
