@@ -30,8 +30,10 @@ render_part = "all";    // [all, bottom, center, top]
 $fn = 100;
 rows = 40;              // Steps over the height of the slot faces
 
-octagon_reach = facet_diameter / 2 * cos(22.5);
-jaw_height = 2 * octagon_reach;
+// The height is snapped to whole layers, so both color bands print and look
+// alike. The octagons are scaled by that small amount.
+jaw_height = round(facet_diameter * cos(22.5) / layer_height) * layer_height;
+octagon_reach = jaw_height / 2;
 jaw_outer = facet_spacing / 2 + octagon_reach;  // From the slot center line
 eye_radius = eye_diameter / 2;
 
@@ -48,7 +50,7 @@ echo(size = [slot_length + 2 * jaw_outer, 2 * jaw_outer, jaw_height]);
 module outer_section() {
     for (offset_x = [-facet_spacing / 2, facet_spacing / 2])
         translate([offset_x, 0]) rotate(22.5)
-            circle(d = facet_diameter, $fn = 8);
+            circle(d = jaw_height / cos(22.5), $fn = 8);
 }
 
 // The outside: straight along the jaws, half a turn around each end.
@@ -123,12 +125,12 @@ module squeezer_body() {
 }
 
 // Heights of the two color changes. The top one is counted in whole layers
-// from the last layer the slicer prints. Both are nudged by less than a layer,
+// from the top face. Both are nudged by less than a layer,
 // because a color boundary exactly at a chamfer edge breaks the mesh.
 nudge = 0.01;
 bottom_top = color_layers > 0 ? color_layers * layer_height + nudge : 0;
 top_bottom = color_layers > 0
-    ? (round(jaw_height / layer_height) - color_layers) * layer_height + nudge
+    ? jaw_height - color_layers * layer_height + nudge
     : jaw_height;
 
 assert(bottom_top <= top_bottom, "color_layers is too large");
