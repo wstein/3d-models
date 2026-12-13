@@ -2,8 +2,8 @@
 
 A two-part coin: a cup, closed by a lid whose plug fills the cavity. Both
 visible faces print against the bed, so they get the same finish. The faces
-carry a recessed letter for heads and tails and a circle of dots, filled with a
-second color.
+carry a recessed letter for heads and tails and a circle of dots in a second color, and a
+ring in a third.
 
 > Not test printed yet. The part is small: keep it away from young children.
 
@@ -31,7 +31,8 @@ All values are in mm.
 | `edge_chamfer` | Edge break on both faces, against elephant foot. |
 | `heads_text`, `tails_text`, `text_size`, `text_font` | Letters on the faces. |
 | `dot_count`, `dot_diameter`, `dot_radius` | Dots around each face; a count of `0` removes them. |
-| `engrave_depth` | Depth of the letters and dots; `0` gives blank faces. |
+| `ring_width`, `ring_radius` | Ring in the third color; a width of `0` removes it. |
+| `engrave_depth` | Depth of the letters, dots and ring; `0` gives blank faces. |
 
 ## Print notes
 For a 0.4 mm nozzle and 0.2 mm layers.
@@ -40,7 +41,9 @@ For a 0.4 mm nozzle and 0.2 mm layers.
   Use 2 walls or more.
 - **Orientation:** Both with the face on the bed. No supports.
 - **Colors:** Open `simple-coin.3mf` from the site and assign a filament to
-  each of the two parts, `Coin` and `Inlay`. For one color, delete `Inlay`.
+  each of the three parts, `Coin`, `Inlay` and `Ring`. For fewer colors, give
+  parts the same filament. Three colors share the first two layers, so they
+  need an AMS or a similar multi-material unit.
   Bambu Studio says the file is not from Bambu Lab and loads geometry and
   color only; that is expected.
 

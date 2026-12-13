@@ -6,12 +6,12 @@
 //
 // Slicer, 0.4 nozzle, 0.2 layers:
 //   The cavity is modeled, so a standard profile works for both parts.
-// For two colors, export render_part = "coin" and "inlay" of the same part
-// and load both as one object.
+// For three colors, export render_part = "coin", "inlay" and "ring" of the
+// same part and load them as one object.
 
 /* [Export] */
 part = "both";  // [both, cup, lid]
-render_part = "all";  // [all, coin, inlay]
+render_part = "all";  // [all, coin, inlay, ring]
 
 /* [Coin] */
 coin_diameter = 25.7;
@@ -35,10 +35,13 @@ engrave_depth = 0.3;  // 0 = blank faces
 dot_count = 24;       // 0 = no dots
 dot_diameter = 1.2;
 dot_radius = 11.6;    // from the center to each dot
+ring_width = 0.84;    // 0 = no ring; then do not export render_part "ring"
+ring_radius = 9.62;   // to the middle of the ring
 
 /* [Colors] */
 coin_color = "silver";
 inlay_color = "black";
+ring_color = "red";
 
 /* [Hidden] */
 $fn = 180;
@@ -92,18 +95,36 @@ module symbol(label) {
         }
 }
 
+// Recessed in the third color; the letter wins where they overlap
+module ring(label) {
+    if (engrave_depth > 0 && ring_width > 0)
+        linear_extrude(engrave_depth)
+            difference() {
+                circle(r = ring_radius + ring_width / 2);
+                circle(r = ring_radius - ring_width / 2);
+                letter(label);
+            }
+}
+
 module minted(label) {
-    if (render_part != "inlay")
+    if (render_part == "all" || render_part == "coin")
         color(coin_color) render(convexity = 8)
             difference() {
                 children();
                 symbol(label);
+                ring(label);
             }
-    if (render_part != "coin")
+    if (render_part == "all" || render_part == "inlay")
         color(inlay_color) render(convexity = 8)
             intersection() {
                 children();
                 symbol(label);
+            }
+    if (render_part == "all" || render_part == "ring")
+        color(ring_color) render(convexity = 8)
+            intersection() {
+                children();
+                ring(label);
             }
 }
 

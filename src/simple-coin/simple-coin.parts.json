@@ -2,6 +2,7 @@
     "combine_3mf": true,
     "parts": [
         {"id": "coin", "label": "Coin"},
-        {"id": "inlay", "label": "Inlay"}
+        {"id": "inlay", "label": "Inlay"},
+        {"id": "ring", "label": "Ring"}
     ]
 }
