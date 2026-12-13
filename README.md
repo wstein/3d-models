@@ -26,6 +26,10 @@ each mesh for download on that page; those are not committed. STLs committed to
 changing a model, copy the fresh STLs from the `stl-builds` artifact of the
 CI run into `builds/` and commit them with your pull request.
 
+Each model on that page also links to the
+[OpenSCAD Playground](https://github.com/openscad/openscad-playground), a
+third-party web app that runs the `.scad` file from `main` with its Customizer.
+
 ## Structure
 - `src/` – source code (.scad), Customizer presets (.json), and optional part lists (`.parts.json`)
 - `builds/` – exported STL/3MF
