@@ -36,7 +36,7 @@ layer_step = 0.5;          // [0.1:0.05:1]
 first_layer_width = 0.52;  // [0.3:0.01:2] Wall on the bed, not below the first layer line width
 first_layer_height = 0.2;  // [0.1:0.04:0.4]
 turn_segments = 8;         // [4:1:24] Points per turn of the wave
-render_part = "all";       // [all, vase]
+render_part = "vase";      // [all, vase]
 
 table_size = 720;
 
