@@ -12,11 +12,10 @@ side_notch_position = 31;       // [25:0.5:40] Distance parameter for the side n
 body_width = 33;                // [28:0.1:40] Width of the Europlug opening
 cross_bar_height = 5;           // [2:0.1:10] Height (Y) of the horizontal bar of the body cross
 
-// TODO rename
-a = 3;
-b = 2;
-c = 4;
-d = 8;
+side_tab_tip_diameter = 3;
+side_tab_y_offset = 2;
+side_tab_tip_center_z = 4;
+side_tab_back_rise = 8;
 
 /* [Europlug Opening] */
 euro_height = 14.5;             // [11:0.1:20] Height of the Europlug opening
@@ -64,12 +63,12 @@ module outer_body() {
     for (deg = [0, 180])
     rotate(deg)
     hull() {
-        translate(v=[0,side_notch_position/2-a/2+b,c])
+        translate(v=[0,side_notch_position/2-side_tab_tip_diameter/2+side_tab_y_offset,side_tab_tip_center_z])
         rotate([0,90])
-        cylinder(h=side_notch_width, d=a, center=true);
+        cylinder(h=side_notch_width, d=side_tab_tip_diameter, center=true);
 
         translate(v=[-side_notch_width/2,side_notch_position/2-1,0])
-        cube([side_notch_width,1,c+d]);
+        cube([side_notch_width,1,side_tab_tip_center_z+side_tab_back_rise]);
     }
 }
 
