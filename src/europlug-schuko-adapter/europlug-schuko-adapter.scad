@@ -12,6 +12,12 @@ side_notch_position = 31;       // [25:0.5:40] Distance parameter for the side n
 body_width = 33;                // [28:0.1:40] Width of the Europlug opening
 cross_bar_height = 5;           // [2:0.1:10] Height (Y) of the horizontal bar of the body cross
 
+// TODO rename
+a = 3;
+b = 2;
+c = 4;
+d = 8;
+
 /* [Europlug Opening] */
 euro_height = 14.5;             // [11:0.1:20] Height of the Europlug opening
 euro_chamfer_size = 26.5;         // [18:0.5:35] Size of the 45° diamond that forms the sides
@@ -53,6 +59,17 @@ module outer_body() {
             rotate(deg)
                 translate([0, (side_notch_position + 100) / 2])
                     square([side_notch_width, 100], center = true);
+    }
+
+    for (deg = [0, 180])
+    rotate(deg)
+    hull() {
+        translate(v=[0,side_notch_position/2-a/2+b,c])
+        rotate([0,90])
+        cylinder(h=side_notch_width, d=a, center=true);
+
+        translate(v=[-side_notch_width/2,side_notch_position/2-1,0])
+        cube([side_notch_width,1,c+d]);
     }
 }
 
