@@ -55,9 +55,9 @@ module outer_body() {
         }
         // Side notches for Schuko guiding features
         for (deg = [0, 180])
-            rotate(deg)
-                translate([0, (side_notch_position + 100) / 2])
-                    square([side_notch_width, 100], center = true);
+        rotate(deg)
+        translate([0, (side_notch_position + 100) / 2])
+        square([side_notch_width, 100], center = true);
     }
 
     for (deg = [0, 180])
@@ -85,7 +85,7 @@ module euro_opening() {
         square(size = [100, euro_height], center = true);
         // 45° sides
         rotate(euro_chamfer_angle)
-            square(size = [euro_chamfer_size, euro_chamfer_size], center = true);
+        square(size = [euro_chamfer_size, euro_chamfer_size], center = true);
     }
 }
 
@@ -94,8 +94,8 @@ module euro_opening() {
 // ---------------------------------------------------------------------------
 module pin_holes() {
     for (x = [pin_spacing / 2, -pin_spacing / 2])
-        translate([x, 0, 0])
-            cylinder(h = 100, d = pin_hole_diameter, $fn = 36, center = true);
+    translate([x, 0, 0])
+    cylinder(h = 100, d = pin_hole_diameter, $fn = 36, center = true);
 }
 
 // ---------------------------------------------------------------------------
